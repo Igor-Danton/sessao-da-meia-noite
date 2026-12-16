@@ -4,17 +4,17 @@
 
 // A carta. Deixe uma linha em branco entre os parágrafos.
 const CARTA = `
-Feliz aniversário, Mih! Dezessete anos, quem diria. Se a sua vida fosse um filme, eu dava cinco estrelas sem pensar e ainda escrevia a review em caps: SOU SUA FÃ OK.
+Feliz aniversário, Mih! Dezessete anos, quem diria. Se a sua vida fosse um filme, eu dava cinco estrelas sem pensar 2x e ainda escrevia a review em caps: SOU SUA FÃ OK? kkkkkk
 
-Obrigado por cada intervalo, por cada sessão de Duna e por cada conversa sobre filme, livro ou série que vira um debate de uma hora. Você é daquelas pessoas que deixam tudo mais leve, principalmente de calça do Patolino.
+Obrigado por cada momento que passou junto comigo e a Debs, por cada sessão de cinema, cada risada incrível que você tem, e por cada conversa que sempre leva a um enchendo o saco do outro, por ter aprendido a jogar Minecraft comigo. Você é daquelas pessoas que deixam tudo mais leve e de longe minha cara metade, gosto muito de você, e cada dia fico mais feliz de ter encontrado uma nerd tão nerd como eu. Vista mais suas calças de shopping, tire mais fotos sorrindo pois ele é lindo! ria mais, se divirta mais e viva mais com Deus pois a sua caminhada é muito abençoada.
 
-Que esse ano seja a definição de absolute cinema pro max. Parabéns, Dona moça. 🌸
+Que esse ano que está por vir seja a definição de Absolute cinema pro max, Parabéns, Dona moça. 🌸
 `;
 
 const ASSINATURA = "— Igor";
 
 // O trecho da carta que ganha marca-texto (precisa estar escrito igual na carta).
-const GRITO = "SOU SUA FÃ OK";
+const GRITO = "SOU SUA FÃ OK?";
 
 // As legendas das polaroids, na ordem das fotos (foto-1 a foto-5).
 const LEGENDAS = [
@@ -1155,6 +1155,8 @@ function montarCenas() {
     trigger: cena, start: "top 10%", end: "bottom 10%",
     onToggle: (s) => { if (s.isActive) tema.content = getComputedStyle(cena).backgroundColor; },
   }));
+
+  montarFilmes(); // as cenas dos filmes, no filmes.js
 }
 
 function entrarNoCartaz() {

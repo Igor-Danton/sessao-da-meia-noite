@@ -1,0 +1,247 @@
+/* As cenas inspiradas nos filmes dela. Todos os desenhos são originais. */
+
+:root {
+  --mar: #57C3D6;
+  --teia: #C4102B;
+  --teia-escura: #960A20;
+  --ciano: #4FD8E8;
+  --salao: #141C3F;
+  --cobalto: #1D3DB4;
+  --areia-1: #F7B267;
+  --areia-2: #D9782B;
+  --areia-3: #A94E14;
+  --verme: #6E3212;
+  --verme-claro: #9A5524;
+  --garganta: #2A0E06;
+}
+
+.favoritos { --fundo: var(--rosa); }
+.herois { --fundo: var(--teia); --texto: var(--papel); --texto-suave: var(--papel); }
+.arrakis { --fundo: var(--arrakis-claro); }
+.estante { --fundo: var(--amarelo); }
+.sala-efeitos { --fundo: var(--cobalto); --texto: var(--papel); --texto-suave: var(--papel); }
+.letra-mao { font-family: var(--mao); }
+
+/* ---------- Legenda de filme ---------- */
+
+.legenda-filme {
+  position: fixed;
+  z-index: var(--z-petalas);
+  left: 50%;
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: min(92vw, 34rem);
+  translate: -50% 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--space-1);
+  background: var(--noite);
+  color: var(--dourado);
+  font-size: var(--t-medio);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  visibility: hidden;
+}
+.legenda-filme.visivel { visibility: visible; }
+
+/* ---------- Os quatro favoritos: telas que se empilham ---------- */
+
+.favoritos-topo { max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-6); }
+.favoritos-topo p { margin-top: var(--space-5); max-width: 22rem; font-size: var(--t-medio); line-height: 1.4; }
+.favorito {
+  --texto: var(--tinta);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--texto);
+}
+.fav-branquelas { --fundo: var(--rosa); }
+.fav-poetas { --fundo: var(--amarelo); }
+.fav-esposa { --fundo: var(--mar); }
+.fav-potter { --fundo: var(--salao); --texto: var(--papel); }
+.favorito-dentro {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  height: 100%;
+  max-width: var(--largura);
+  margin-inline: auto;
+  padding: var(--space-6) var(--lado) var(--space-9);
+}
+.arte { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; touch-action: manipulation; }
+.arte svg { width: 100%; height: 100%; overflow: visible; }
+.arte text { user-select: none; -webkit-user-select: none; }
+.favorito-texto { position: relative; z-index: 1; pointer-events: none; }
+.favorito h3 { font-size: clamp(2.25rem, 1.5rem + 3.6vw, 5rem); font-weight: 850; line-height: 0.95; letter-spacing: -0.04em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.favorito-texto p { margin-top: var(--space-3); max-width: 22rem; font-size: var(--t-medio); line-height: 1.35; }
+
+@media (min-width: 52rem) {
+  .favorito-dentro { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: var(--space-7); padding-block: var(--space-6) var(--space-8); }
+  .arte { order: 2; }
+}
+/* Em tela muito baixa, empilhar esconderia o texto: aí elas só passam. */
+@media (max-height: 30rem) {
+  .favorito { position: relative; height: auto; min-height: 26rem; }
+  .favorito-dentro { height: 26rem; }
+}
+
+.faixa-rua { animation: rua 0.5s linear infinite; }
+@keyframes rua { to { stroke-dashoffset: -34px; } }
+.cabelo { animation: cabelo 0.7s ease-in-out infinite alternate; }
+.cabelo + .cabelo { animation-delay: -0.35s; }
+@keyframes cabelo { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.braco { animation: cabelo 0.7s ease-in-out infinite alternate-reverse; }
+.marola { animation: marola 3.4s linear infinite; }
+@keyframes marola { to { transform: translateX(50px); } }
+.palmeira { animation: cabelo 2.8s ease-in-out infinite alternate; }
+.etiqueta { animation: etiqueta 1.4s ease-in-out infinite alternate; }
+@keyframes etiqueta { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+#anel { visibility: hidden; }
+[aria-expanded="true"] #anel { visibility: visible; }
+.calmo [aria-expanded="true"] #anel { transform: translateY(-42px); }
+.calmo [aria-expanded="true"] #tampa { transform: translateY(54px) rotate(-104deg); }
+.calmo [aria-expanded="true"] #aba { transform: scaleY(-1); }
+.calmo [aria-expanded="true"] #lacre { visibility: hidden; }
+.calmo [aria-expanded="true"] #carta-bruxa { transform: translateY(-112px); }
+
+.velas-no-ar { position: absolute; inset: 0; pointer-events: none; }
+.vela-no-ar { position: absolute; width: 0.7rem; height: var(--h); border-radius: 2px; background: linear-gradient(var(--papel), var(--papel-sombra)); animation: flutuar var(--ritmo) ease-in-out var(--atraso) infinite alternate; }
+.vela-no-ar .chama { --ritmo: 0.5s; }
+.vela-no-ar::after { content: ""; position: absolute; left: 50%; top: -1.5rem; width: 6rem; height: 6rem; translate: -50% -50%; background: radial-gradient(circle, var(--arrakis), transparent 65%); opacity: 0.35; }
+@keyframes flutuar { from { transform: translateY(-9px) rotate(-1.5deg); } to { transform: translateY(11px) rotate(1.5deg); } }
+
+/* ---------- Multiverso ---------- */
+
+.herois { background: radial-gradient(circle, var(--teia-escura) 27%, transparent 29%) 0 0 / 1rem 1rem, var(--fundo); touch-action: manipulation; cursor: crosshair; }
+.lumos .herois { background: var(--fundo); }
+.teias { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.herois-dentro { position: relative; max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-10); }
+.herois h2 { width: max-content; max-width: 100%; text-shadow: 4px 3px 0 var(--noite), -3px -2px 0 var(--ciano); animation: falha 2.6s steps(1) infinite; }
+@keyframes falha {
+  0%, 100% { text-shadow: 4px 3px 0 var(--noite), -3px -2px 0 var(--ciano); transform: none; }
+  80% { text-shadow: -6px 2px 0 var(--noite), 6px -2px 0 var(--ciano); transform: translateX(3px) skewX(-3deg); }
+  84% { text-shadow: 8px -3px 0 var(--amarelo), -7px 3px 0 var(--ciano); transform: translateX(-4px); }
+  88% { text-shadow: 3px 5px 0 var(--noite), -4px -4px 0 var(--amarelo); transform: skewX(2deg); }
+  92% { text-shadow: 4px 3px 0 var(--noite), -3px -2px 0 var(--ciano); transform: none; }
+}
+.herois-texto { margin-top: var(--space-5); width: max-content; max-width: min(100%, 25rem); padding: var(--space-3) var(--space-4); background: var(--amarelo); color: var(--tinta); font-size: var(--t-medio); font-weight: 600; line-height: 1.35; transform: rotate(-1deg); }
+.quadrinhos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-6); }
+.quadro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 13.5rem;
+  padding: var(--space-4);
+  border: 4px solid var(--noite);
+  background: radial-gradient(circle, var(--ponto) 22%, transparent 25%) 0 0 / 0.6rem 0.6rem, var(--base);
+  color: var(--noite);
+  box-shadow: 5px 5px 0 var(--noite);
+}
+.quadro:nth-child(4n + 1) { --base: var(--azul); --ponto: var(--flor-5); }
+.quadro:nth-child(4n + 2) { --base: var(--rosa); --ponto: var(--papel); }
+.quadro:nth-child(4n + 3) { --base: var(--dourado); --ponto: var(--papel); }
+.quadro:nth-child(4n) { --base: var(--mar); --ponto: var(--azul); }
+.quadro-nome { font-size: clamp(2.25rem, 1rem + 5.4vw, 5rem); font-weight: 900; line-height: 0.88; letter-spacing: -0.05em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.quadro-legenda { padding: var(--space-2); border: 2px solid var(--noite); background: var(--papel); font-size: var(--t-corpo); font-weight: 600; line-height: 1.25; }
+.herois-botoes { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.sumiu { opacity: 0.12; }
+@media (min-width: 52rem) {
+  .quadrinhos { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-4); }
+  .quadro { min-height: 20rem; }
+  .quadro-nome { font-size: min(5vw, 4rem); }
+}
+
+/* ---------- Arrakis ---------- */
+
+.arrakis { min-height: max(100svh, 42rem); overflow: clip; overflow-clip-margin: var(--onda); }
+.sol { position: absolute; left: 62%; top: 22%; width: min(92vw, 78svh); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, var(--dourado) 30%, var(--amarelo) 70%); }
+.arrakis-texto { position: relative; z-index: 2; max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) 0; }
+.arrakis-texto p { margin: var(--space-5) 0; max-width: 21rem; font-size: var(--t-medio); font-weight: 600; line-height: 1.35; }
+.deserto { position: absolute; inset: auto 0 0; height: 62%; pointer-events: none; }
+.duna { position: absolute; left: -4%; bottom: -1px; width: 108%; max-width: none; }
+.duna-longe { height: 72%; fill: var(--areia-1); }
+.duna-meio { height: 52%; fill: var(--areia-2); }
+.duna-perto { height: 36%; fill: var(--areia-3); }
+.verme { position: absolute; left: 58%; bottom: 14%; height: 92%; width: auto; max-width: none; translate: -50% 0; overflow: visible; visibility: hidden; }
+.calmo .verme.saiu { visibility: visible; }
+.verme-corpo { fill: var(--verme); }
+.verme-aneis { fill: none; stroke: var(--garganta); stroke-width: 5; opacity: 0.5; }
+.verme-labio { fill: var(--verme-claro); }
+.verme-boca { fill: var(--garganta); }
+.verme-dentes { fill: var(--papel-sombra); }
+
+/* ---------- Estante ---------- */
+
+.estante-dentro { max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-9); }
+.estante-dentro > p { margin-top: var(--space-5); max-width: 22rem; font-size: var(--t-medio); line-height: 1.4; }
+.movel { display: grid; gap: var(--space-7); margin-top: var(--space-7); perspective: 70rem; }
+.prateleira {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-1);
+  border-bottom: 1.1rem solid var(--areia-3);
+  box-shadow: 0 0.5rem 0 var(--verme);
+}
+.prateleira li { flex: 1 1 0; min-width: 0; max-width: 5.5rem; }
+#objetos { gap: var(--space-3); }
+#objetos li { max-width: 9.5rem; }
+.item { display: block; width: 100%; transform-origin: 50% 100%; transition: transform 220ms var(--suave); }
+.item:active { transform: translateY(-0.6rem) scale(0.97); }
+@media (hover: hover) { .item:hover { transform: translateY(-0.9rem) rotate(-2deg); } }
+.item:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; }
+.livro {
+  display: grid;
+  place-items: center;
+  height: var(--altura);
+  padding: var(--space-5) 0;
+  border-radius: var(--space-1) var(--space-1) 0 0;
+  background: linear-gradient(var(--detalhe), var(--detalhe)) 0 0.7rem / 100% 0.3rem no-repeat, linear-gradient(var(--detalhe), var(--detalhe)) 0 calc(100% - 0.7rem) / 100% 0.3rem no-repeat, var(--capa-livro);
+  color: var(--detalhe);
+}
+.livro span { writing-mode: vertical-rl; rotate: 180deg; font-size: var(--t-medio); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-align: center; }
+.objeto svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 64rem) { .movel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }
+
+/* ---------- Efeitos especiais ---------- */
+
+.sala-efeitos-dentro { max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-10); }
+.sala-efeitos-dentro > p { margin-top: var(--space-5); max-width: 25rem; font-size: var(--t-medio); line-height: 1.4; }
+.bilhetes { display: grid; gap: var(--space-3); margin-top: var(--space-6); perspective: 60rem; }
+.bilhete {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  min-height: 5rem;
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: left;
+  -webkit-mask: radial-gradient(circle at 4.5rem 0, transparent 8px, black 8.5px) 0 0 / 100% 51% no-repeat, radial-gradient(circle at 4.5rem 100%, transparent 8px, black 8.5px) 0 100% / 100% 51% no-repeat;
+  mask: radial-gradient(circle at 4.5rem 0, transparent 8px, black 8.5px) 0 0 / 100% 51% no-repeat, radial-gradient(circle at 4.5rem 100%, transparent 8px, black 8.5px) 0 100% / 100% 51% no-repeat;
+  transition: transform 220ms var(--suave);
+}
+.bilhete:active { transform: scale(0.95) rotate(-1deg); }
+@media (hover: hover) { .bilhete:hover { transform: translateY(-5px) rotate(-1.2deg); } }
+.bilhete:focus-visible { outline: none; box-shadow: inset 0 0 0 4px var(--arrakis); }
+.bilhete-icone { display: grid; place-items: center; background: var(--cor-bilhete); color: var(--tinta); }
+.bilhete-icone svg { width: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bilhete-texto { display: grid; align-content: center; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5); line-height: 1.15; }
+.bilhete-filme { font-size: var(--t-medio); font-weight: 800; letter-spacing: -0.02em; }
+.bilhete-nota { color: var(--brasa); line-height: 1; }
+@media (min-width: 40rem) { .bilhetes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .bilhetes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); } .bilhete { min-height: 6.5rem; } }
+
+/* Lumos acende estas cenas também */
+.lumos .favorito { --fundo: var(--dourado); --texto: var(--tinta); }
+
+/* Quando a tela treme, a cor da cena continua para fora das bordas. */
+.cena { box-shadow: 1.5rem 0 var(--fundo), -1.5rem 0 var(--fundo); }
+
+#t-herois { word-spacing: 0.14em; }

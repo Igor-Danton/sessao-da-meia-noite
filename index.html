@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="filmes.css">
   <script>
     // Modo calmo: segue o aparelho, a não ser que a pessoa tenha escolhido aqui no site.
     (function (raiz) {
@@ -30,6 +31,7 @@
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/SplitText.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="filmes.js" defer></script>
 </head>
 <body>
 
@@ -105,7 +107,132 @@
       </div>
     </section>
 
-    <!-- 5. ROLO DE FOTOS (as legendas ficam no topo do script.js) -->
+    <!-- 5. OS QUATRO FAVORITOS (as falas ficam no topo do filmes.js) -->
+    <section class="cena favoritos" aria-labelledby="t-favoritos">
+      <div class="favoritos-topo">
+        <h2 id="t-favoritos">Seus quatro favoritos</h2>
+        <p>Estão no topo do seu perfil. Aqui, cada um faz alguma coisa.</p>
+      </div>
+
+      <article class="favorito fav-branquelas"><div class="favorito-dentro">
+        <button type="button" class="arte" id="fav-carro" aria-label="As Branquelas: aumentar o som do carro">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <path fill="var(--tinta)" d="M130 226h140l130 94H0Z"/>
+            <path class="faixa-rua" fill="none" stroke="var(--papel)" stroke-width="8" stroke-dasharray="18 16" d="M200 230v90"/>
+            <g id="carro">
+              <path fill="var(--noite)" d="M92 240h44v44H92zM264 240h44v44h-44z"/>
+              <path fill="none" stroke="var(--papel)" stroke-width="9" stroke-linejoin="round" d="m96 178 20-92q4-14 20-14h128q16 0 20 14l20 92"/>
+              <g fill="none" stroke-width="17" stroke-linecap="round">
+                <g class="braco" style="transform-origin:112px 170px"><path stroke="var(--folha)" d="M112 172 74 100"/><path stroke="var(--amarelo)" d="m74 100-2-4"/><path stroke="var(--papel)" d="m68 88-4-12m4 12 8-13m-8 13-12-5" stroke-width="10"/></g>
+                <g class="braco" style="transform-origin:288px 170px"><path stroke="var(--brasa)" d="m288 172 38-72"/><path stroke="var(--amarelo)" d="m326 100 2-4"/><path stroke="var(--papel)" d="m332 88 4-12m-4 12-8-13m8 13 12-5" stroke-width="10"/></g>
+              </g>
+            <g class="cabelo" style="transform-origin:152px 96px">
+              <path fill="var(--dourado)" d="M152 52c22 0 33 17 32 38-1 20 2 36 10 48 7 11 17 12 24 6-1 21-18 33-36 29H122c-18 4-35-8-36-29 7 6 17 5 24-6 8-12 11-28 10-48-1-21 10-38 32-38Z"/>
+              <path fill="none" stroke="var(--arrakis-claro)" stroke-width="3.500" stroke-linecap="round" d="M152 60v34M144 104c0 26-4 44-14 60M160 104c0 26 4 44 14 60"/>
+              <path fill="none" stroke="var(--brasa)" stroke-width="8" stroke-linecap="round" d="M123 80q29-22 58 0"/>
+            </g>
+            <g class="cabelo" style="transform-origin:248px 96px">
+              <path fill="var(--dourado)" d="M248 52c22 0 33 17 32 38-1 20 2 36 10 48 7 11 17 12 24 6-1 21-18 33-36 29H218c-18 4-35-8-36-29 7 6 17 5 24-6 8-12 11-28 10-48-1-21 10-38 32-38Z"/>
+              <path fill="none" stroke="var(--arrakis-claro)" stroke-width="3.500" stroke-linecap="round" d="M248 60v34M240 104c0 26-4 44-14 60M256 104c0 26 4 44 14 60"/>
+              <path fill="none" stroke="var(--flor-1)" stroke-width="8" stroke-linecap="round" d="M219 80q29-22 58 0"/>
+            </g>
+              <rect x="70" y="168" width="260" height="92" rx="34" fill="var(--rosa-fundo)"/>
+              <path fill="var(--papel)" opacity=".35" d="M104 178h192q16 0 22 12H82q6-12 22-12Z"/>
+              <rect x="62" y="236" width="276" height="20" rx="10" fill="var(--papel)"/>
+              <rect x="86" y="200" width="42" height="22" rx="11" fill="var(--brasa)"/>
+              <rect x="272" y="200" width="42" height="22" rx="11" fill="var(--brasa)"/>
+              <rect x="152" y="198" width="96" height="32" rx="5" fill="var(--papel)"/>
+              <text x="200" y="222" text-anchor="middle" font-size="23" font-weight="800" fill="var(--tinta)">MIH 17</text>
+            </g>
+          </svg>
+        </button>
+        <div class="favorito-texto"><h3>As Branquelas</h3><p>Toque no carro para aumentar o som.</p></div>
+      </div></article>
+
+      <article class="favorito fav-poetas"><div class="favorito-dentro">
+        <button type="button" class="arte" id="fav-turma" aria-label="Sociedade dos Poetas Mortos: fazer o próximo aluno subir na mesa">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <g fill="var(--papel)">
+              <path d="M46 178V70q0-40 40-40t40 40v108ZM160 178V70q0-40 40-40t40 40v108ZM274 178V70q0-40 40-40t40 40v108Z"/>
+            </g>
+            <path fill="none" stroke="var(--arrakis)" stroke-width="5" d="M86 30v148M46 96h80M200 30v148M160 96h80M314 30v148M274 96h80"/>
+            <path id="luz-janela" fill="var(--papel)" opacity="0" d="m46 178-46 142h150l-24-142ZM160 178l-24 142h128l-24-142ZM274 178l-24 142h150l-46-142Z"/>
+            <path fill="var(--arrakis-claro)" d="M-1200 296h2800v1200h-2800z"/>
+            <g id="turma"></g>
+          </svg>
+        </button>
+        <div class="favorito-texto"><h3>Sociedade dos Poetas Mortos</h3><p>Toque nos alunos. Eles sobem na mesa, um por um.</p></div>
+      </div></article>
+
+      <article class="favorito fav-esposa"><div class="favorito-dentro">
+        <button type="button" class="arte" id="fav-anel" aria-label="Esposa de Mentirinha: abrir a caixinha do anel" aria-expanded="false">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <circle cx="316" cy="72" r="42" fill="var(--amarelo)"/>
+            <path fill="var(--flor-1)" d="M-1200 170q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0v100h-2800Z"/>
+            <path class="marola" fill="var(--flor-2)" d="M-1300 196q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0v90h-2900Z"/>
+            <path fill="var(--dourado)" d="M-1200 262q700-60 1400-30t1400 10v1300h-2800Z"/>
+            <g class="palmeira" style="transform-origin:62px 270px">
+              <path fill="none" stroke="var(--brasa)" stroke-width="13" stroke-linecap="round" d="M62 270q-12-70 14-138"/>
+              <path fill="var(--folha)" d="M76 132q-46-34-72 8 38-16 72-8Zm0 0q-30-54-66-36 42 4 66 36Zm0 0q8-58 54-46-34 12-54 46Zm0 0q50-26 70 18-34-22-70-18Zm0 0q20 22 8 56-16-30-8-56Z"/>
+            </g>
+            <path fill="var(--noite)" d="M134 212h132v22H134z"/>
+            <g id="anel">
+              <circle cx="200" cy="204" r="31" fill="none" stroke="var(--dourado)" stroke-width="10"/>
+              <circle cx="200" cy="204" r="31" fill="none" stroke="var(--arrakis)" stroke-width="2.5"/>
+              <path fill="var(--flor-5)" stroke="var(--flor-1)" stroke-width="3" stroke-linejoin="round" d="m180 140 8-14h24l8 14-20 28Zm0 0h40m-32-14 12 42 12-42"/>
+              <g class="etiqueta" style="transform-origin:228px 214px">
+                <path fill="none" stroke="var(--tinta)" stroke-width="2" d="m228 214 16 8"/>
+                <path fill="var(--papel)" d="m242 208 14-12h106v48H256l-14-12Z"/>
+                <circle cx="252" cy="220" r="3.500" fill="var(--tinta)"/>
+                <text x="309" y="227" text-anchor="middle" font-size="21" font-weight="700" fill="var(--tinta)" class="letra-mao">de mentirinha</text>
+              </g>
+            </g>
+            <rect x="128" y="230" width="144" height="66" rx="8" fill="var(--brasa)"/>
+            <path id="tampa" fill="var(--rosa-fundo)" style="transform-origin:134px 232px" d="M124 232v-24q0-24 24-24h104q24 0 24 24v24Z"/>
+          </svg>
+        </button>
+        <div class="favorito-texto"><h3>Esposa de Mentirinha</h3><p>Abra a caixinha. Cuidado com o que tem dentro.</p></div>
+      </div></article>
+
+      <article class="favorito fav-potter"><div class="favorito-dentro">
+        <div class="velas-no-ar" id="velas-no-ar" aria-hidden="true"></div>
+        <button type="button" class="arte" id="fav-carta" aria-label="Harry Potter e a Pedra Filosofal: abrir a carta lacrada" aria-expanded="false">
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <path fill="var(--papel-sombra)" d="M90 150h220v140H90z"/>
+            <g id="carta-bruxa">
+              <path fill="var(--papel)" d="M104 158h192v130H104z"/>
+              <text x="200" y="196" text-anchor="middle" font-size="27" font-weight="700" fill="var(--folha)" class="letra-mao">Srta. Millena,</text>
+              <text x="200" y="224" text-anchor="middle" font-size="24" font-weight="700" fill="var(--folha)" class="letra-mao">sua varinha está</text>
+              <text x="200" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="var(--folha)" class="letra-mao">liberada.</text>
+            </g>
+            <path fill="var(--papel)" d="m90 150 110 84 110-84v140H90Z"/>
+            <path fill="none" stroke="var(--papel-sombra)" stroke-width="4" d="m90 290 84-76m136 76-84-76"/>
+            <path id="aba" fill="var(--papel)" stroke="var(--papel-sombra)" stroke-width="4" stroke-linejoin="round" style="transform-origin:200px 150px" d="M90 150h220l-110 92Z"/>
+            <g id="lacre" style="transform-origin:200px 232px">
+              <path fill="var(--brasa)" d="M200 206c10-3 15 5 22 9 8 5 6 12 5 19 0 9-5 13-12 18-8 6-14 4-22 2-9-2-13-6-17-14-4-9-1-15 3-22 5-8 12-9 21-12Z"/>
+              <text x="200" y="242" text-anchor="middle" font-size="28" font-weight="850" fill="var(--papel)">M</text>
+            </g>
+          </svg>
+        </button>
+        <div class="favorito-texto"><h3>Harry Potter e a Pedra Filosofal</h3><p>Chegou carta para você. Toque no lacre.</p></div>
+      </div></article>
+    </section>
+
+    <!-- 6. MULTIVERSO: teias e estalo (os quadrinhos ficam no topo do filmes.js) -->
+    <section class="cena herois" id="herois" aria-labelledby="t-herois">
+      <canvas class="teias" id="teias" aria-hidden="true"></canvas>
+      <div class="herois-dentro">
+        <h2 id="t-herois">Multiverso da Mih</h2>
+        <p class="herois-texto">Encontraram quatro variantes suas. Toque em qualquer lugar para lançar uma teia.</p>
+        <ul class="quadrinhos" id="quadrinhos"></ul>
+        <div class="herois-botoes">
+          <button type="button" class="botao" id="lancar-teia">Lançar teia</button>
+          <button type="button" class="botao" id="estalo" aria-pressed="false">Estalar os dedos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ROLO DE FOTOS (as legendas ficam no topo do script.js) -->
     <section class="cena fotos" aria-labelledby="t-fotos">
       <div class="cabeca">
         <h2 id="t-fotos">Rolo de fotos</h2>
@@ -114,7 +241,29 @@
       <ul class="varal" id="varal"></ul>
     </section>
 
-    <!-- 6. TRILHA SONORA -->
+    <!-- 8. ARRAKIS -->
+    <section class="cena arrakis" id="arrakis" aria-labelledby="t-arrakis">
+      <div class="sol" aria-hidden="true"></div>
+      <div class="arrakis-texto">
+        <h2 id="t-arrakis">Arrakis</h2>
+        <p>Nossa viagem preferida sem sair do cinema. Bata três vezes na areia e veja quem aparece.</p>
+        <button type="button" class="botao" id="bater">Bater na areia</button>
+      </div>
+      <div class="deserto" id="deserto" aria-hidden="true">
+        <svg class="duna duna-longe" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 190Q190 60 420 170T820 110q190 40 380 90v200H0Z"/></svg>
+        <svg class="verme" id="verme" viewBox="0 0 300 520">
+          <path class="verme-corpo" d="M62 520Q30 300 66 130h168q36 170 4 390Z"/>
+          <g class="verme-aneis" id="verme-aneis"></g>
+          <ellipse class="verme-labio" cx="150" cy="122" rx="104" ry="92"/>
+          <ellipse class="verme-boca" cx="150" cy="122" rx="84" ry="73"/>
+          <g class="verme-dentes" id="verme-dentes"></g>
+        </svg>
+        <svg class="duna duna-meio" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 130q200 90 430 20T830 120q210-10 370 70v210H0Z"/></svg>
+        <svg class="duna duna-perto" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 220q260-150 560-40t640-70v290H0Z"/></svg>
+      </div>
+    </section>
+
+    <!-- 9. TRILHA SONORA -->
     <section class="cena trilha" aria-labelledby="t-trilha">
       <div class="trilha-dentro">
         <h2 id="t-trilha">Trilha sonora</h2>
@@ -126,7 +275,28 @@
       </div>
     </section>
 
-    <!-- 7. CENA PÓS-CRÉDITOS -->
+    <!-- ESTANTE (os itens ficam no topo do filmes.js) -->
+    <section class="cena estante" aria-labelledby="t-estante">
+      <div class="estante-dentro">
+        <h2 id="t-estante">Sua estante</h2>
+        <p>Nem só de filme vive a Mih. Toque em cada coisa.</p>
+        <div class="movel" id="movel">
+          <ul class="prateleira" id="livros"></ul>
+          <ul class="prateleira" id="objetos"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. EFEITOS ESPECIAIS (a lista fica no topo do filmes.js) -->
+    <section class="cena sala-efeitos" aria-labelledby="t-efeitos">
+      <div class="sala-efeitos-dentro">
+        <h2 id="t-efeitos">Efeitos especiais</h2>
+        <p>Só entrou filme que você curtiu ou encheu de estrelas. Cada ingresso solta um efeito.</p>
+        <ul class="bilhetes" id="bilhetes"></ul>
+      </div>
+    </section>
+
+    <!-- 11. CENA PÓS-CRÉDITOS -->
     <section class="cena pos" aria-labelledby="t-pos">
       <div class="pos-dentro">
         <div class="pos-texto">
@@ -142,7 +312,7 @@
       </div>
     </section>
 
-    <!-- 8. VELAS -->
+    <!-- 12. VELAS -->
     <section class="cena pedido" id="pedido" aria-labelledby="t-pedido">
       <h2 id="t-pedido">Faz um pedido</h2>
       <p class="pedido-texto" id="pedido-texto" aria-live="polite">São 17 velas. Passe o dedo nelas para apagar.</p>
@@ -235,6 +405,9 @@
   </dialog>
 
   <canvas class="petalas" id="petalas" aria-hidden="true"></canvas>
+  <canvas class="petalas" id="efeitos" aria-hidden="true"></canvas>
+  <!-- As falas dos efeitos aparecem aqui, como legenda de filme -->
+  <p class="legenda-filme" id="legenda-filme" role="status"></p>
   <noscript><p class="sem-js">Para rasgar o ingresso, ler a carta e ouvir a trilha, ative o JavaScript do navegador.</p></noscript>
 </body>
 </html>
