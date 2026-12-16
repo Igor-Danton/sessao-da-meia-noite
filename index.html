@@ -8,6 +8,15 @@
   <meta property="og:title" content="Um ingresso para a Millena">
   <meta property="og:description" content="Sessão especial, Sala 16. Assento: o melhor da casa.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://igor-danton.github.io/sessao-da-meia-noite/">
+  <!-- A prévia do link só aceita endereço completo. Se o site mudar de lugar, troque aqui. -->
+  <meta property="og:image" content="https://igor-danton.github.io/sessao-da-meia-noite/assets/previa-ingresso.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ingresso de cinema com uma hortênsia: sessão especial, Millena, 17.">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- O site tem fotos pessoais: pede aos buscadores para não listarem a página. -->
   <meta name="robots" content="noindex, nofollow, noimageindex">
   <meta name="theme-color" content="#F26B1D">
@@ -32,6 +41,8 @@
   <script src="assets/js/SplitText.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="filmes.js" defer></script>
+  <script src="ambientes.js" defer></script>
+  <script src="objetos.js" defer></script>
 </head>
 <body>
 
@@ -198,19 +209,16 @@
         <div class="velas-no-ar" id="velas-no-ar" aria-hidden="true"></div>
         <button type="button" class="arte" id="fav-carta" aria-label="Harry Potter e a Pedra Filosofal: abrir a carta lacrada" aria-expanded="false">
           <svg viewBox="0 0 400 320" aria-hidden="true">
+            <g id="envelope">
             <path fill="var(--papel-sombra)" d="M90 150h220v140H90z"/>
-            <g id="carta-bruxa">
-              <path fill="var(--papel)" d="M104 158h192v130H104z"/>
-              <text x="200" y="196" text-anchor="middle" font-size="27" font-weight="700" fill="var(--folha)" class="letra-mao">Srta. Millena,</text>
-              <text x="200" y="224" text-anchor="middle" font-size="24" font-weight="700" fill="var(--folha)" class="letra-mao">sua varinha está</text>
-              <text x="200" y="250" text-anchor="middle" font-size="24" font-weight="700" fill="var(--folha)" class="letra-mao">liberada.</text>
-            </g>
+            <g id="carta-bruxa"><path fill="var(--papel)" stroke="var(--papel-sombra)" d="M104 158h192v130H104z"/></g>
             <path fill="var(--papel)" d="m90 150 110 84 110-84v140H90Z"/>
             <path fill="none" stroke="var(--papel-sombra)" stroke-width="4" d="m90 290 84-76m136 76-84-76"/>
             <path id="aba" fill="var(--papel)" stroke="var(--papel-sombra)" stroke-width="4" stroke-linejoin="round" style="transform-origin:200px 150px" d="M90 150h220l-110 92Z"/>
             <g id="lacre" style="transform-origin:200px 232px">
               <path fill="var(--brasa)" d="M200 206c10-3 15 5 22 9 8 5 6 12 5 19 0 9-5 13-12 18-8 6-14 4-22 2-9-2-13-6-17-14-4-9-1-15 3-22 5-8 12-9 21-12Z"/>
               <text x="200" y="242" text-anchor="middle" font-size="28" font-weight="850" fill="var(--papel)">M</text>
+            </g>
             </g>
           </svg>
         </button>
@@ -232,7 +240,7 @@
       </div>
     </section>
 
-    <!-- 7. ROLO DE FOTOS (as legendas ficam no topo do script.js) -->
+    <!-- 7. ROLO DE FOTOS -->
     <section class="cena fotos" aria-labelledby="t-fotos">
       <div class="cabeca">
         <h2 id="t-fotos">Rolo de fotos</h2>
@@ -251,20 +259,17 @@
       </div>
       <div class="deserto" id="deserto" aria-hidden="true">
         <svg class="duna duna-longe" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 190Q190 60 420 170T820 110q190 40 380 90v200H0Z"/></svg>
-        <svg class="verme" id="verme" viewBox="0 0 300 520">
-          <path class="verme-corpo" d="M62 520Q30 300 66 130h168q36 170 4 390Z"/>
-          <g class="verme-aneis" id="verme-aneis"></g>
-          <ellipse class="verme-labio" cx="150" cy="122" rx="104" ry="92"/>
-          <ellipse class="verme-boca" cx="150" cy="122" rx="84" ry="73"/>
-          <g class="verme-dentes" id="verme-dentes"></g>
-        </svg>
-        <svg class="duna duna-meio" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 130q200 90 430 20T830 120q210-10 370 70v210H0Z"/></svg>
+        <canvas class="verme" id="verme"></canvas>
+        <svg class="duna duna-meio" viewBox="0 0 1200 400" preserveAspectRatio="none"><path id="crista" d="M0 130q200 90 430 20T830 120q210-10 370 70v210H0Z"/></svg>
+        <canvas class="andarilhos" id="andarilhos"></canvas>
         <svg class="duna duna-perto" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 220q260-150 560-40t640-70v290H0Z"/></svg>
       </div>
     </section>
 
     <!-- 9. TRILHA SONORA -->
     <section class="cena trilha" aria-labelledby="t-trilha">
+      <!-- O cenário muda com a música: ambientes.js -->
+      <div class="cenario" aria-hidden="true"><canvas id="cenario"></canvas></div>
       <div class="trilha-dentro">
         <h2 id="t-trilha">Trilha sonora</h2>
         <div class="vitrola">
@@ -315,7 +320,18 @@
     <!-- 12. VELAS -->
     <section class="cena pedido" id="pedido" aria-labelledby="t-pedido">
       <h2 id="t-pedido">Faz um pedido</h2>
-      <p class="pedido-texto" id="pedido-texto" aria-live="polite">São 17 velas. Passe o dedo nelas para apagar.</p>
+      <p class="pedido-texto" id="pedido-texto" aria-live="polite">Escreve, envia e depois apaga as 17 velas.</p>
+      <div class="desejo-lugar">
+        <form class="desejo" id="desejo" autocomplete="off">
+          <label class="so-leitor" for="desejo-texto">Seu pedido</label>
+          <textarea id="desejo-texto" rows="2" maxlength="140" enterkeyhint="send" placeholder="Eu queria…"></textarea>
+          <button type="submit" class="botao">Enviar pedido</button>
+          <button type="button" class="botao-discreto" id="desejo-silencio">Pedir em silêncio</button>
+        </form>
+        <p class="desejo-papel" id="desejo-papel" hidden></p>
+        <canvas class="desejo-flor" id="flor-pedido" aria-hidden="true"></canvas>
+      </div>
+      <div class="festa-flores" aria-hidden="true"><canvas id="flor-festa-e"></canvas><canvas id="flor-festa-d"></canvas></div>
       <div class="bolo" id="bolo" aria-hidden="true">
         <div class="clarao"></div>
         <div class="velas" id="velas"></div>
@@ -323,7 +339,7 @@
         <div class="bolo-andar bolo-baixo"></div>
         <div class="bolo-prato"></div>
       </div>
-      <button type="button" class="botao" id="soprar">Soprar todas</button>
+      <button type="button" class="botao" id="soprar" hidden>Soprar todas</button>
     </section>
   </main>
 
@@ -367,6 +383,7 @@
   <!-- O player em tela cheia, que sobe de baixo -->
   <dialog class="folha" id="folha" aria-label="Player">
     <div class="folha-dentro" id="folha-dentro">
+      <canvas class="cenario-folha" id="cenario-folha" aria-hidden="true"></canvas>
       <div class="folha-topo" id="folha-topo">
         <button type="button" class="controle" id="folha-fechar" aria-label="Fechar o player"><svg class="traco" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
         <img class="folha-capa" src="assets/capas/01.jpg" data-capa alt="" draggable="false">
@@ -395,7 +412,6 @@
   <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
     <figure>
       <img id="ampliada-img" src="assets/fotos/foto-1.jpg" loading="lazy" alt="">
-      <figcaption id="ampliada-legenda"></figcaption>
     </figure>
     <div class="ampliada-botoes">
       <button type="button" class="botao-discreto" id="foto-anterior">Anterior</button>

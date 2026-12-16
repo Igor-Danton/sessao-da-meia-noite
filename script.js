@@ -16,15 +16,6 @@ const ASSINATURA = "— Igor";
 // O trecho da carta que ganha marca-texto (precisa estar escrito igual na carta).
 const GRITO = "SOU SUA FÃ OK?";
 
-// As legendas das polaroids, na ordem das fotos (foto-1 a foto-5).
-const LEGENDAS = [
-  "pose de protagonista",
-  "enquadramento: nota zero. companhia: nota dez",
-  "elenco de apoio: Ballerina Cappuccina e Tung Tung Tung Sahur",
-  "a foto séria que durou dois segundos",
-  "absolute cinema pro max",
-];
-
 // As frases das duas fitas que correm na tela.
 const FITA_AMARELA = ["Mih", "Lena", "Guria", "Dona moça", "Millena"];
 const FITA_LARANJA = ["calça do Patolino", "qualquer chocolate, menos o amargo", "sessão de Duna", "oh captain, my captain", "nos vemos no intervalo"];
@@ -48,22 +39,28 @@ const FOTOS = [
     alt: "Igor e Millena no espelho; ela tira a foto e mostra a língua" },
   { arquivo: "foto-5.jpg", largura: 899, altura: 1599, proporcao: 0.5625, foco: "50% 50%", giro: -2.2,
     alt: "Montagem: duas cenas de Duna na tela do cinema e, no meio, Millena e Igor no espelho de uma loja" },
+  { arquivo: "foto-6.jpg", largura: 1600, altura: 1200, proporcao: 1.12, foco: "78% 50%", giro: 1.8,
+    alt: "Silhueta de cabelo comprido na sala de cinema, com os créditos subindo e o letreiro IMAX aceso" },
+  { arquivo: "foto-7.jpg", largura: 1458, altura: 1079, proporcao: 0.9, foco: "58% 50%", giro: -2.6,
+    alt: "Cachorro azul dentro do carro, de boca aberta e língua para fora" },
+  { arquivo: "foto-8.jpg", largura: 995, altura: 960, proporcao: 0.96, foco: "60% 50%", giro: 2.4,
+    alt: "Millena sorrindo e fazendo paz e amor ao lado do Papai Noel" },
 ];
 
 // capa: arquivo em assets/capas. cor: fundo da cena e da caixinha enquanto a música toca.
 const MUSICAS = [
-  { arquivo: "01-disritmia.mp3", capa: "01.jpg", cor: "#A0330F", titulo: "Disritmia", artista: "Casuarina", segundos: 184 },
-  { arquivo: "02-this-i-love.mp3", capa: "02.jpg", cor: "#6B1219", titulo: "This I Love", artista: "Guns N' Roses", segundos: 334 },
-  { arquivo: "03-505.mp3", capa: "03.jpg", cor: "#4C4B10", titulo: "505", artista: "Arctic Monkeys", segundos: 254 },
-  { arquivo: "04-purple-rain.mp3", capa: "04.jpg", cor: "#94420F", titulo: "Purple Rain", artista: "Prince", segundos: 522 },
+  { arquivo: "01-disritmia.mp3", capa: "01.jpg", cor: "#7A2409", titulo: "Disritmia", artista: "Casuarina", segundos: 184 },
+  { arquivo: "02-this-i-love.mp3", capa: "02.jpg", cor: "#3B3325", titulo: "This I Love", artista: "Guns N' Roses", segundos: 334 },
+  { arquivo: "03-505.mp3", capa: "03.jpg", cor: "#22262B", titulo: "505", artista: "Arctic Monkeys", segundos: 254 },
+  { arquivo: "04-purple-rain.mp3", capa: "04.jpg", cor: "#3A1268", titulo: "Purple Rain", artista: "Prince", segundos: 522 },
   { arquivo: "05-carolina-carol-bela.mp3", capa: "05.jpg", cor: "#3F6B1E", titulo: "Carolina, Carol Bela", artista: "Toquinho e Jorge Ben Jor", segundos: 188 },
-  { arquivo: "06-carta-ao-tempo.mp3", capa: "06.jpg", cor: "#123FA8", titulo: "Carta ao Tempo", artista: "TakaB e Anny", segundos: 177 },
-  { arquivo: "07-i-wanna-be-yours.mp3", capa: "07.jpg", cor: "#22343D", titulo: "I Wanna Be Yours", artista: "Arctic Monkeys", segundos: 184 },
-  { arquivo: "08-love-me.mp3", capa: "08.jpg", cor: "#A33F22", titulo: "Love Me", artista: "Elvis Presley", segundos: 164 },
-  { arquivo: "09-my-kind-of-woman.mp3", capa: "09.jpg", cor: "#1B625C", titulo: "My Kind of Woman", artista: "Mac DeMarco", segundos: 191 },
-  { arquivo: "10-no-1-party-anthem.mp3", capa: "10.jpg", cor: "#3A3F47", titulo: "No. 1 Party Anthem", artista: "Arctic Monkeys", segundos: 243 },
-  { arquivo: "11-sign-of-the-times.mp3", capa: "11.jpg", cor: "#8A4F36", titulo: "Sign of the Times", artista: "Harry Styles", segundos: 341 },
-  { arquivo: "12-this-is-what-slow-dancing-feels-like.mp3", capa: "12.jpg", cor: "#7A1F45", titulo: "this is what slow dancing feels like", artista: "JVKE", segundos: 147 },
+  { arquivo: "06-carta-ao-tempo.mp3", capa: "06.jpg", cor: "#0A2A85", titulo: "Carta ao Tempo", artista: "TakaB e Anny", segundos: 177 },
+  { arquivo: "07-i-wanna-be-yours.mp3", capa: "07.jpg", cor: "#0C1519", titulo: "I Wanna Be Yours", artista: "Arctic Monkeys", segundos: 184 },
+  { arquivo: "08-love-me.mp3", capa: "08.jpg", cor: "#7C3A1E", titulo: "Love Me", artista: "Elvis Presley", segundos: 164 },
+  { arquivo: "09-my-kind-of-woman.mp3", capa: "09.jpg", cor: "#1F2A2A", titulo: "My Kind of Woman", artista: "Mac DeMarco", segundos: 191 },
+  { arquivo: "10-no-1-party-anthem.mp3", capa: "10.jpg", cor: "#1A1B2E", titulo: "No. 1 Party Anthem", artista: "Arctic Monkeys", segundos: 243 },
+  { arquivo: "11-sign-of-the-times.mp3", capa: "11.jpg", cor: "#8A474C", titulo: "Sign of the Times", artista: "Harry Styles", segundos: 341 },
+  { arquivo: "12-this-is-what-slow-dancing-feels-like.mp3", capa: "12.jpg", cor: "#5A1237", titulo: "this is what slow dancing feels like", artista: "JVKE", segundos: 147 },
 ];
 
 /* =====================================================================
@@ -83,8 +80,16 @@ const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const cor = (nome) => getComputedStyle(raiz).getPropertyValue(nome).trim();
 
 // Liga uma função a cada quadro só enquanto o elemento está na tela.
-function enquantoVisivel(elemento, funcao) {
+// quadros: limite por segundo, para os desenhos pesados não esquentarem o celular.
+function enquantoVisivel(elemento, desenhar, quadros = 60) {
   let ligada = false;
+  let juntou = 0;
+  const funcao = (tempo, delta) => {
+    juntou += delta;
+    if (quadros < 60 && juntou < 1000 / quadros - 6) return;
+    desenhar(tempo, juntou);
+    juntou = 0;
+  };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting === ligada) return;
     ligada = e.isIntersecting;
@@ -119,59 +124,137 @@ todos(".troca-animacao").forEach((botao) => botao.addEventListener("click", () =
 const CORES_FLOR = [1, 2, 3, 4, 5].map((n) => cor(`--flor-${n}`));
 const CORES_OURO = ["--amarelo", "--arrakis", "--papel"].map(cor);
 
-function desenharFlor(ctx, raio, preenchimento, petalas = 4) {
-  ctx.fillStyle = preenchimento;
+// Uma sépala de hortênsia: larga, arredondada, com uma pontinha. O centro da flor fica em 0,0.
+function tracarSepala(ctx, r) {
+  ctx.beginPath();
+  ctx.moveTo(0, r * 0.06);
+  ctx.bezierCurveTo(-r * 0.52, -r * 0.04, -r * 0.94, -r * 0.5, -r * 0.54, -r * 0.84);
+  ctx.quadraticCurveTo(-r * 0.24, -r * 1.02, 0, -r * 1.05);
+  ctx.quadraticCurveTo(r * 0.24, -r * 1.02, r * 0.54, -r * 0.84);
+  ctx.bezierCurveTo(r * 0.94, -r * 0.5, r * 0.52, -r * 0.04, 0, r * 0.06);
+}
+
+function desenharSepala(ctx, r, tinta) {
+  ctx.save();
+  ctx.shadowColor = cor("--flor-sombra");
+  ctx.shadowBlur = r * 0.12;
+  tracarSepala(ctx, r);
+  ctx.fillStyle = tinta;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  tracarSepala(ctx, r);
+  ctx.clip();
+  // Clara no centro e na beirada, mais forte no meio, como a flor de verdade.
+  const luz = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.05);
+  luz.addColorStop(0, cor("--flor-luz"));
+  luz.addColorStop(0.42, cor("--flor-nada"));
+  luz.addColorStop(0.84, cor("--flor-nada"));
+  luz.addColorStop(1, cor("--flor-luz"));
+  ctx.fillStyle = luz;
+  ctx.fillRect(-r, -r * 1.1, r * 2, r * 1.3);
   ctx.strokeStyle = cor("--flor-veio");
-  ctx.lineWidth = Math.max(0.5, raio * 0.028);
+  ctx.lineWidth = Math.max(0.6, r * 0.026);
+  ctx.beginPath();
+  ctx.moveTo(0, -r * 0.1);
+  ctx.lineTo(0, -r * 0.94);
+  for (const lado of [-1, 1]) {
+    for (const [sai, abre, chega] of [[0.16, 0.46, 0.52], [0.32, 0.4, 0.78], [0.52, 0.24, 0.92]]) {
+      ctx.moveTo(0, -r * sai);
+      ctx.quadraticCurveTo(lado * r * abre * 0.5, -r * (sai + 0.08), lado * r * abre, -r * chega);
+    }
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  tracarSepala(ctx, r);
+  ctx.strokeStyle = cor("--flor-veio");
+  ctx.lineWidth = Math.max(0.6, r * 0.022);
+  ctx.stroke();
+}
+
+function desenharFlor(ctx, raio, tinta, petalas = 4) {
   for (let i = 0; i < petalas; i++) {
     ctx.save();
-    ctx.rotate((i * Math.PI) / 2);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.bezierCurveTo(-raio * 0.72, -raio * 0.22, -raio * 0.62, -raio * 0.98, -raio * 0.06, -raio * 0.97);
-    ctx.bezierCurveTo(raio * 0.62, -raio * 1.02, raio * 0.72, -raio * 0.24, 0, 0);
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, -raio * 0.16);
-    ctx.quadraticCurveTo(raio * 0.05, -raio * 0.45, 0, -raio * 0.72);
-    ctx.stroke();
+    ctx.rotate((i * Math.PI) / 2 + (i % 2 ? 0.07 : -0.05));
+    desenharSepala(ctx, raio * (i % 2 ? 0.94 : 1), tinta);
     ctx.restore();
   }
-  if (petalas === 4) {
+  if (petalas === 1) return;
+  // O miolo: um botãozinho fechado.
+  for (const [tamanho, pintura, dx] of [[0.15, "--flor-sombra", 0], [0.125, "--flor-miolo", 0], [0.05, "--flor-5", -0.04]]) {
     ctx.beginPath();
-    ctx.arc(0, 0, raio * 0.1, 0, Math.PI * 2);
-    ctx.fillStyle = cor("--flor-miolo");
+    ctx.arc(dx * raio, dx * raio, raio * tamanho, 0, Math.PI * 2);
+    ctx.fillStyle = cor(pintura);
     ctx.fill();
   }
 }
 
 // Cada flor é desenhada uma vez só, num molde; depois o molde é carimbado na tela.
-function fazerMolde(preenchimento, { petalas = 4, sombra = false, escura = false } = {}) {
+// sombra vai de 0 (iluminada) a 1 (do lado escuro da hortênsia).
+function fazerMolde(tinta, { petalas = 4, sombra = 0 } = {}) {
   const molde = document.createElement("canvas");
   molde.width = molde.height = 144;
   const ctx = molde.getContext("2d");
   ctx.translate(72, petalas === 1 ? 128 : 72);
+  desenharFlor(ctx, petalas === 1 ? 108 : 64, tinta, petalas);
   if (sombra) {
-    ctx.shadowColor = cor("--flor-sombra");
-    ctx.shadowBlur = 9;
-    ctx.shadowOffsetY = 4;
-  }
-  const raio = petalas === 1 ? 108 : 60;
-  desenharFlor(ctx, raio, preenchimento, petalas);
-  if (escura) {
-    ctx.shadowColor = "transparent";
     ctx.globalCompositeOperation = "source-atop";
+    ctx.globalAlpha = sombra;
     ctx.fillStyle = cor("--flor-tinta");
-    ctx.fillRect(-80, -80, 160, 160);
+    ctx.fillRect(-80, -140, 160, 280);
   }
   return molde;
 }
 
-const MOLDES_BUQUE = CORES_FLOR.map((c) => ({
-  clara: fazerMolde(c, { sombra: true }),
-  escura: fazerMolde(c, { sombra: true, escura: true }),
-}));
+// Do azul ao rosa, em ordem, cada cor em quatro luzes.
+const MOLDES_BUQUE = [1, 2, 3, 4, 5].map((n) => [0, 0.35, 0.7, 1].map((sombra) => fazerMolde(cor(`--flor-${n}`), { sombra })));
+
+// A folha da hortênsia: grande, oval, com a beirada serrilhada.
+const MOLDE_FOLHA = (() => {
+  const molde = document.createElement("canvas");
+  molde.width = 260;
+  molde.height = 380;
+  const ctx = molde.getContext("2d");
+  ctx.translate(130, 372);
+  const largura = (u) => 118 * Math.sin(Math.PI * u ** 0.72) ** 0.85;
+  const DENTES = 22;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  for (const lado of [-1, 1]) {
+    for (let i = 1; i <= DENTES; i++) {
+      const u = (lado < 0 ? i : DENTES - i) / DENTES;
+      ctx.lineTo(lado * (largura(u) + (u > 0.04 && u < 0.96 ? 7 : 0)), -u * 350 - 5);
+      ctx.lineTo(lado * largura(limitar(0, 1, u + 0.012)), -u * 350 - 9);
+    }
+  }
+  ctx.closePath();
+  const verde = ctx.createLinearGradient(-110, 0, 110, -60);
+  verde.addColorStop(0, cor("--folha"));
+  verde.addColorStop(0.5, cor("--folha-clara"));
+  verde.addColorStop(1, cor("--folha"));
+  ctx.fillStyle = verde;
+  ctx.fill();
+  ctx.clip();
+  ctx.strokeStyle = cor("--folha-veio");
+  ctx.lineCap = "round";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, -345);
+  ctx.stroke();
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 1; i < 8; i++) {
+    for (const lado of [-1, 1]) {
+      ctx.moveTo(0, -i * 40);
+      ctx.quadraticCurveTo(lado * 56, -i * 40 - 18, lado * 112, -i * 40 - 70);
+    }
+  }
+  ctx.stroke();
+  return molde;
+})();
 
 // Gerador com semente: o buquê fica igual a cada visita.
 function sorteioFixo(semente) {
@@ -183,7 +266,8 @@ function sorteioFixo(semente) {
 }
 
 // Um buquê que floresce, balança no vento, foge do dedo e se desmancha.
-// lugar(largura, altura) devolve o centro e o raio dentro do canvas.
+// lugar(largura, altura) devolve o centro e o raio dentro do canvas, e as folhas:
+// para que lado aponta cada uma, em graus (0 é para a direita, 90 é para baixo).
 function criarBuque(canvas, { total, lugar, vivo = false }) {
   const ctx = canvas.getContext("2d");
   const sorteio = sorteioFixo(total * 97 + 16);
@@ -197,12 +281,19 @@ function criarBuque(canvas, { total, lugar, vivo = false }) {
     const i = total - 1 - n;
     const distancia = Math.sqrt((i + 0.5) / total);
     const angulo = i * 2.39996;
-    const molde = MOLDES_BUQUE[Math.floor(sorteio() * MOLDES_BUQUE.length)];
+    const x = Math.cos(angulo) * distancia;
+    const y = Math.sin(angulo) * distancia;
+    // A cor passa do azul ao rosa aos poucos, e uma flor ou outra nasce branca.
+    const tom = sorteio() < 0.07 ? 4 : Math.round(limitar(0, 3, (x * 0.75 + y * 0.6 + 0.85) * 1.55 + (sorteio() - 0.5) * 1.3));
+    // A cabeça é uma bola: recebe luz de cima e da esquerda, e escurece do outro lado.
+    const luz = -x * 0.38 - y * 0.62 + Math.sqrt(1 - Math.min(1, distancia ** 2)) * 0.72;
     return {
-      x: Math.cos(angulo) * distancia + (sorteio() - 0.5) * 0.06,
-      y: Math.sin(angulo) * distancia * 0.94 + (sorteio() - 0.5) * 0.06,
-      tamanho: (1.06 - distancia * 0.24) * (0.9 + sorteio() * 0.2),
-      molde: distancia > 0.78 ? molde.escura : molde.clara,
+      x: x + (sorteio() - 0.5) * 0.06,
+      y: y * 0.94 + (sorteio() - 0.5) * 0.06,
+      tamanho: (1.08 - distancia * 0.2) * (0.9 + sorteio() * 0.2),
+      molde: MOLDES_BUQUE[tom][Math.round(limitar(0, 3, (0.72 - luz) * 3.1))],
+      achatar: 1 - distancia ** 3 * 0.42,
+      angulo,
       giro: sorteio() * Math.PI,
       fase: sorteio() * 6.28,
       espera: distancia * 0.9 + sorteio() * 0.35,
@@ -213,12 +304,33 @@ function criarBuque(canvas, { total, lugar, vivo = false }) {
 
   function desenhar(tempo, dt) {
     const escala = Math.min(devicePixelRatio || 1, 2);
-    const { x: cx, y: topo, raio } = lugar(largura, altura);
+    const { x: cx, y: topo, raio, folhas = [] } = lugar(largura, altura);
     const cy = topo + buque.espalhar * altura * 0.55; // desce junto com a rolagem, para dar tempo de ver as flores voando
     const raioFlor = (raio / Math.sqrt(total)) * 1.75;
     const passo = Math.min(dt / 1000, 0.05);
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
     ctx.clearRect(0, 0, largura, altura);
+
+    const aberta = limitar(0, 1, (tempo - inicio) / 1.1);
+    const inteira = aberta * (1 - limitar(0, 1, buque.espalhar * 3));
+    folhas.forEach((graus, i) => {
+      const comprida = raio * (1.28 - (i % 2) * 0.14) * (1 - (1 - aberta) ** 3);
+      if (comprida < 2) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((graus + 90) * (Math.PI / 180) + (vivo ? Math.sin(tempo * 0.9 + i * 1.7) * 0.035 : 0));
+      ctx.translate(0, -raio * 0.42);
+      ctx.drawImage(MOLDE_FOLHA, -comprida * 0.36, -comprida, comprida * 0.72, comprida);
+      ctx.restore();
+    });
+    if (inteira > 0.5) { // o fundo escuro entre uma flor e outra
+      ctx.globalAlpha = (inteira - 0.5) * 2;
+      ctx.fillStyle = cor("--flor-fundo");
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, raio * 0.93, raio * 0.88, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
 
     for (const f of flores) {
       const abrir = limitar(0, 1, (tempo - inicio - f.espera) / 0.75);
@@ -252,7 +364,9 @@ function criarBuque(canvas, { total, lugar, vivo = false }) {
       const lado = raioFlor * f.tamanho * cresceu * 2.4;
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate(f.giro + vento * 0.09 + f.dx * 0.02 + f.voo.giro * solta + (1 - abrir) * 2);
+      ctx.rotate(f.angulo);
+      ctx.scale(f.achatar + (1 - f.achatar) * solta, 1);
+      ctx.rotate(f.giro - f.angulo + vento * 0.09 + f.dx * 0.02 + f.voo.giro * solta + (1 - abrir) * 2);
       ctx.drawImage(f.molde, -lado / 2, -lado / 2, lado, lado);
       ctx.restore();
     }
@@ -268,20 +382,20 @@ function criarBuque(canvas, { total, lugar, vivo = false }) {
     desenhar(gsap.ticker.time, 0);
   }).observe(canvas);
 
-  if (vivo) enquantoVisivel(canvas, desenhar);
+  if (vivo) enquantoVisivel(canvas, desenhar, 30);
   buque.florescer = (espera = 0) => { if (vivo) inicio = gsap.ticker.time + espera; };
   return buque;
 }
 
 const noCentro = (w, h) => ({ x: w / 2, y: h / 2, raio: Math.min(w, h) * 0.42 });
-const buqueIngresso = criarBuque($("flor-ingresso"), { total: 46, lugar: noCentro, vivo: !calmo });
-criarBuque($("flor-review"), { total: 20, lugar: noCentro });
+const buqueIngresso = criarBuque($("flor-ingresso"), { total: 92, lugar: noCentro, vivo: !calmo });
+criarBuque($("flor-review"), { total: 54, lugar: noCentro });
 const buqueCartaz = criarBuque($("flor-cartaz"), {
-  total: 170,
+  total: 250,
   vivo: !calmo,
   lugar: (w, h) => (w >= 832
-    ? { x: w * 0.72, y: h * 0.47, raio: Math.min(w * 0.27, h * 0.42) }
-    : { x: w * 0.74, y: h * 0.15, raio: Math.min(w * 0.52, h * 0.22) }),
+    ? { x: w * 0.72, y: h * 0.47, raio: Math.min(w * 0.27, h * 0.42), folhas: [112, 152, 188, 64, 18] }
+    : { x: w * 0.74, y: h * 0.15, raio: Math.min(w * 0.52, h * 0.22), folhas: [218, 190, 164] }),
 });
 
 /* ---------- Chuva de pétalas ---------- */
@@ -548,7 +662,7 @@ function rasgar() {
 
 /* ---------- Textos: fitas, carta e assinatura ---------- */
 
-const FLORZINHA = `<svg viewBox="-16 -16 32 32"><circle cx="-6" cy="-6" r="8"/><circle cx="6" cy="-6" r="8"/><circle cx="-6" cy="6" r="8"/><circle cx="6" cy="6" r="8"/></svg>`;
+const FLORZINHA = `<svg viewBox="-16 -16 32 32">${[0, 90, 180, 270].map((graus) => `<path transform="rotate(${graus})" d="M0-1.500C-7-2-13-7-8-12.500Q-4-15.500 0-15.800 4-15.500 8-12.500C13-7 7-2 0-1.500Z"/>`).join("")}</svg>`;
 function montarFita(rolo, frases) {
   for (let n = 0; n < 4; n++) {
     for (const frase of frases) {
@@ -589,7 +703,6 @@ const polaroids = FOTOS.map((foto, i) => {
     <button type="button" class="polaroid">
       <span class="pregador" aria-hidden="true"></span>
       <img loading="lazy" decoding="async" draggable="false">
-      <span class="legenda"></span>
     </button>`;
   const botao = item.querySelector("button");
   const img = item.querySelector("img");
@@ -600,7 +713,6 @@ const polaroids = FOTOS.map((foto, i) => {
   img.style.objectPosition = foto.foco;
   img.alt = foto.alt;
   img.src = `assets/fotos/${foto.arquivo}`;
-  item.querySelector(".legenda").textContent = LEGENDAS[i] ?? "";
   botao.addEventListener("click", () => !varalArrastou && abrirFoto(i));
   varal.append(item);
   return { botao, img, repouso: foto.giro, angulo: foto.giro, giro: 0, fase: i * 1.7 };
@@ -654,7 +766,6 @@ function mostrarFoto(i, sentido = 0) {
   ampliadaImg.height = foto.altura;
   ampliadaImg.src = `assets/fotos/${foto.arquivo}`;
   ampliadaImg.alt = foto.alt;
-  $("ampliada-legenda").textContent = LEGENDAS[fotoAberta] ?? "";
   if (sentido && !calmo) {
     gsap.fromTo(ampliadaImg, { x: sentido * innerWidth * 0.7, y: 0, scale: 1, rotation: sentido * 14 }, { x: 0, rotation: 0, duration: 0.6, ease: "back.out(1.3)", overwrite: true });
   }
@@ -675,7 +786,7 @@ function abrirFoto(i) {
     duration: 0.7,
     ease: "back.out(1.2)",
   });
-  gsap.from("#ampliada-legenda, .ampliada-botoes", { y: 40, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.25, ease: "back.out(1.8)" });
+  gsap.from(".ampliada-botoes", { y: 40, opacity: 0, duration: 0.5, delay: 0.25, ease: "back.out(1.8)" });
 }
 $("foto-anterior").addEventListener("click", () => mostrarFoto(fotoAberta - 1, -1));
 $("foto-proxima").addEventListener("click", () => mostrarFoto(fotoAberta + 1, 1));
@@ -738,6 +849,7 @@ function carregarFaixa(i) {
   $("seguir-capa").src = enderecoCapa(seguinte);
   $("seguir-titulo").textContent = seguinte.titulo;
 
+  raiz.dispatchEvent(new Event("troca-de-faixa")); // o ambientes.js troca o cenário
   mostrarTempo(0);
   botoesFaixa.forEach((b, n) => (n === faixa ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
   if ("mediaSession" in navigator) {
@@ -882,7 +994,7 @@ function refletirEstado() {
 }
 
 audio.addEventListener("play", () => {
-  video.pause();
+  todos("video").forEach((v) => v.pause());
   refletirEstado();
 });
 audio.addEventListener("pause", refletirEstado);
@@ -895,14 +1007,18 @@ audio.addEventListener("timeupdate", () => {
   else if (resta >= 10) esconderSeguir();
 });
 
-// Enquanto o vídeo toca, a caixinha sai da frente.
-video.addEventListener("play", () => {
-  audio.pause();
-  gsap.to(mini, { yPercent: 160, duration: calmo ? 0.01 : 0.5, ease: "power2.in" });
-});
-["pause", "ended"].forEach((evento) => video.addEventListener(evento, () => {
-  gsap.to(mini, { yPercent: 0, duration: calmo ? 0.01 : 0.7, ease: "back.out(1.6)", overwrite: true });
-}));
+// Enquanto um vídeo toca, a música para e a caixinha sai da frente.
+function ligarVideo(v) {
+  v.addEventListener("play", () => {
+    audio.pause();
+    todos("video").forEach((outro) => outro !== v && outro.pause());
+    gsap.to(mini, { yPercent: 160, duration: calmo ? 0.01 : 0.5, ease: "power2.in", overwrite: true });
+  });
+  ["pause", "ended"].forEach((evento) => v.addEventListener(evento, () => {
+    gsap.to(mini, { yPercent: 0, duration: calmo ? 0.01 : 0.7, ease: "back.out(1.6)", overwrite: true });
+  }));
+}
+ligarVideo(video);
 
 progresso.addEventListener("input", () => {
   arrastandoTempo = true;
@@ -1014,6 +1130,54 @@ const velas = Array.from({ length: 17 }, (_, i) => {
 });
 const acesas = () => velas.filter((v) => !v.classList.contains("apagada"));
 
+const AVISO_VELAS = "Pedido enviado. Agora passe o dedo nas 17 velas para apagar.";
+const formPedido = $("desejo");
+const campoPedido = $("desejo-texto");
+const papelPedido = $("desejo-papel");
+let pedidoEnviado = false;
+const buquesFesta = ["flor-festa-e", "flor-festa-d"].map((id, i) => criarBuque($(id), {
+  total: 130, vivo: !calmo,
+  lugar: (w, h) => ({ x: w * (i ? 0.56 : 0.44), y: h * 0.56, raio: w * 0.35, folhas: i ? [200, 250, 300] : [240, 290, 340] }),
+}));
+
+// No lugar onde estava o pedido nasce uma hortênsia inteira.
+const buquePedido = criarBuque($("flor-pedido"), {
+  total: 150, vivo: !calmo,
+  lugar: (w, h) => ({ x: w / 2, y: h * 0.5, raio: h * 0.36, folhas: [35, 145, 200, 340] }),
+});
+
+// O papel com o pedido fica na mesa até a última vela apagar.
+function enviarPedido(texto) {
+  pedidoEnviado = true;
+  formPedido.hidden = true;
+  papelPedido.hidden = false;
+  papelPedido.textContent = texto || "Esse só você sabe.";
+  $("soprar").hidden = false;
+  $("pedido-texto").textContent = AVISO_VELAS;
+  $("soprar").focus({ preventScroll: true });
+  if (calmo) return;
+  gsap.fromTo(papelPedido, { y: 0, scale: 1.25, rotation: 7 }, { y: 0, scale: 1, rotation: -2, duration: 0.9, ease: "elastic.out(1, 0.5)", overwrite: true });
+  gsap.fromTo(".chama", { scale: 1 }, { scale: 1.6, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.025, clearProps: "transform" });
+}
+formPedido.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const texto = campoPedido.value.trim();
+  if (texto) enviarPedido(texto);
+  else lembrarPedido();
+});
+campoPedido.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.shiftKey) return;
+  e.preventDefault();
+  formPedido.requestSubmit();
+});
+$("desejo-silencio").addEventListener("click", () => enviarPedido(""));
+
+// Tentou apagar antes de pedir: o campo chama a atenção.
+function lembrarPedido() {
+  $("pedido-texto").textContent = "Primeiro o pedido, depois as velas.";
+  if (!calmo) gsap.fromTo(formPedido, { x: 0 }, { keyframes: { x: [0, -12, 12, -8, 6, 0] }, duration: 0.5, overwrite: true });
+}
+
 function apagarVela(vela) {
   if (vela.classList.contains("apagada")) return;
   vela.classList.add("apagada");
@@ -1032,6 +1196,9 @@ function pedidoFeito() {
   gsap.delayedCall(calmo ? 0 : 0.7, () => {
     raiz.classList.add("festa");
     if (calmo) return;
+    buquesFesta.forEach((b, i) => b.florescer(0.2 + i * 0.35));
+    buquePedido.florescer(0.9);
+    gsap.to(papelPedido, { y: -innerHeight, rotation: 24, duration: 1.6, ease: "power2.in", overwrite: true }); // o pedido sobe
     const caixa = bolo.getBoundingClientRect();
     chuva.explosao(caixa.left + caixa.width / 2, caixa.top + 100, 120, 1250);
     chuva.queda(80, 4);
@@ -1043,7 +1210,12 @@ function acenderVelas() {
   raiz.classList.remove("festa");
   velas.forEach((v) => v.classList.remove("apagada"));
   bolo.style.setProperty("--luz", 1);
-  $("pedido-texto").textContent = "São 17 velas. Passe o dedo nelas para apagar.";
+  pedidoEnviado = false;
+  campoPedido.value = "";
+  formPedido.hidden = false;
+  papelPedido.hidden = true;
+  $("soprar").hidden = true;
+  $("pedido-texto").textContent = "Vale pedir mais um. Escreve e envia.";
   $("soprar").textContent = "Soprar todas";
   if (!calmo) gsap.from(".chama", { scale: 0, duration: 0.5, stagger: 0.04, ease: "back.out(3)", clearProps: "transform" });
 }
@@ -1055,8 +1227,8 @@ function passarDedo(e) {
     if (perto) apagarVela(vela);
   }
 }
-bolo.addEventListener("pointerdown", passarDedo);
-bolo.addEventListener("pointermove", passarDedo);
+bolo.addEventListener("pointerdown", (e) => (pedidoEnviado || !acesas().length ? passarDedo(e) : lembrarPedido()));
+bolo.addEventListener("pointermove", (e) => pedidoEnviado && passarDedo(e));
 $("soprar").addEventListener("click", () => {
   const lista = acesas();
   if (!lista.length) acenderVelas();
@@ -1189,7 +1361,7 @@ function nox() {
 
 let digitado = "";
 addEventListener("keydown", (e) => {
-  if (e.key.length !== 1 || !rasgado) return;
+  if (e.key.length !== 1 || !rasgado || e.target.matches("textarea")) return;
   digitado = (digitado + e.key.toLowerCase()).slice(-5);
   if (digitado === "lumos") lumos();
   if (digitado.endsWith("nox")) nox();

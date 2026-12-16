@@ -12,7 +12,11 @@
   --areia-3: #A94E14;
   --verme: #6E3212;
   --verme-claro: #9A5524;
+  --verme-luz: #C98246;
   --garganta: #2A0E06;
+  --heroi: #E2253B;
+  --pele-morta: #B9C4B4;
+  --pele-sombra: #66776F;
 }
 
 .favoritos { --fundo: var(--rosa); }
@@ -76,13 +80,15 @@
 .arte { display: block; min-width: 0; min-height: 0; width: 100%; height: 100%; touch-action: manipulation; }
 .arte svg { width: 100%; height: 100%; overflow: visible; }
 .arte text { user-select: none; -webkit-user-select: none; }
-.favorito-texto { position: relative; z-index: 1; pointer-events: none; }
+.arte, .telao { grid-area: 1 / 1; }
+.favorito-texto { grid-area: 2 / 1; position: relative; z-index: 1; pointer-events: none; }
 .favorito h3 { font-size: clamp(2.25rem, 1.5rem + 3.6vw, 5rem); font-weight: 850; line-height: 0.95; letter-spacing: -0.04em; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .favorito-texto p { margin-top: var(--space-3); max-width: 22rem; font-size: var(--t-medio); line-height: 1.35; }
 
 @media (min-width: 52rem) {
   .favorito-dentro { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: var(--space-7); padding-block: var(--space-6) var(--space-8); }
-  .arte { order: 2; }
+  .arte, .telao { grid-area: 1 / 2; }
+  .favorito-texto { grid-area: 1 / 1; }
 }
 /* Em tela muito baixa, empilhar esconderia o texto: aí elas só passam. */
 @media (max-height: 30rem) {
@@ -105,9 +111,30 @@
 [aria-expanded="true"] #anel { visibility: visible; }
 .calmo [aria-expanded="true"] #anel { transform: translateY(-42px); }
 .calmo [aria-expanded="true"] #tampa { transform: translateY(54px) rotate(-104deg); }
-.calmo [aria-expanded="true"] #aba { transform: scaleY(-1); }
-.calmo [aria-expanded="true"] #lacre { visibility: hidden; }
-.calmo [aria-expanded="true"] #carta-bruxa { transform: translateY(-112px); }
+.calmo .arte svg { transition: none; }
+
+/* O telão de cada favorito. A arte encolhe para baixo e o vídeo ocupa o lugar. */
+.arte svg { transition: translate 700ms var(--suave), scale 700ms var(--suave); }
+.assistindo .arte svg { translate: 0 24%; scale: 0.74; }
+.telao {
+  --moldura: var(--papel);
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 46svh * var(--proporcao));
+  padding: 0.6rem;
+  border-radius: 0.9rem;
+  background: var(--moldura);
+  box-shadow: 0 1rem 2rem var(--sombra);
+}
+.telao video { width: 100%; height: auto; aspect-ratio: var(--proporcao); border-radius: 0.4rem; background: var(--noite); }
+.telao-fechar { position: absolute; top: -0.9rem; right: -0.6rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--tinta); color: var(--papel); }
+.telao-fechar svg { width: 1.5rem; }
+.fav-branquelas .telao { --moldura: var(--brasa); }
+.fav-poetas .telao { --moldura: var(--areia-3); padding: 0.9rem; border-radius: 0.3rem; } /* o quadro-negro da sala */
+.fav-esposa .telao { --moldura: var(--papel); }
+.fav-potter .telao { --moldura: linear-gradient(135deg, var(--dourado), var(--areia-3) 40%, var(--amarelo) 60%, var(--areia-3)); padding: 0.9rem; border-radius: 0.3rem; }
 
 .velas-no-ar { position: absolute; inset: 0; pointer-events: none; }
 .vela-no-ar { position: absolute; width: 0.7rem; height: var(--h); border-radius: 2px; background: linear-gradient(var(--papel), var(--papel-sombra)); animation: flutuar var(--ritmo) ease-in-out var(--atraso) infinite alternate; }
@@ -168,13 +195,9 @@
 .duna-longe { height: 72%; fill: var(--areia-1); }
 .duna-meio { height: 52%; fill: var(--areia-2); }
 .duna-perto { height: 36%; fill: var(--areia-3); }
-.verme { position: absolute; left: 58%; bottom: 14%; height: 92%; width: auto; max-width: none; translate: -50% 0; overflow: visible; visibility: hidden; }
-.calmo .verme.saiu { visibility: visible; }
-.verme-corpo { fill: var(--verme); }
-.verme-aneis { fill: none; stroke: var(--garganta); stroke-width: 5; opacity: 0.5; }
-.verme-labio { fill: var(--verme-claro); }
-.verme-boca { fill: var(--garganta); }
-.verme-dentes { fill: var(--papel-sombra); }
+.verme, .andarilhos { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; }
+.verme { height: 152%; }
+.andarilhos { height: 100%; }
 
 /* ---------- Estante ---------- */
 
@@ -245,3 +268,30 @@
 .cena { box-shadow: 1.5rem 0 var(--fundo), -1.5rem 0 var(--fundo); }
 
 #t-herois { word-spacing: 0.14em; }
+
+/* ---------- Objetos nos fundos (objetos.js) ---------- */
+
+.cena { isolation: isolate; }
+.enfeites { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.enfeite { position: absolute; left: var(--mx); top: var(--my); width: var(--mt); }
+.enfeite svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: auto; rotate: var(--mg); animation: boiar var(--ritmo) ease-in-out var(--atraso) infinite alternate; }
+.embaixo-m { top: auto; bottom: var(--my); }
+.so-computador { display: none; }
+.enfeites.parado svg, .enfeites.parado .asas { animation-play-state: paused; }
+.calmo .enfeite svg, .calmo .asas { animation: none; }
+.lumos .enfeites { opacity: 0.5; }
+.arrakis .enfeites { z-index: 0; } /* na frente do sol */
+:is(.fav-poetas, .fav-esposa) .enfeites { z-index: 1; } /* na frente do chão */
+.favorito .enfeites { transition: opacity 0.3s; }
+.favorito:has(.telao:not([hidden])) .enfeites { opacity: 0; visibility: hidden; } /* some enquanto o vídeo passa */
+@keyframes boiar { from { translate: 0 -5%; rotate: calc(var(--giro, var(--mg)) - 4deg); } to { translate: 0 5%; rotate: calc(var(--giro, var(--mg)) + 4deg); } }
+.asas { transform-origin: 50px 42px; animation: bater-asas 130ms linear infinite alternate; }
+@keyframes bater-asas { from { transform: scaleY(1); } to { transform: scaleY(0.55); } }
+@media (max-height: 30rem) { .embaixo-m { display: none; } } /* celular deitado */
+@media (min-width: 72rem) {
+  .enfeite { left: var(--cx); top: var(--cy); bottom: auto; width: var(--ct); --giro: var(--cg); }
+  .enfeite svg { rotate: var(--cg); }
+  .embaixo-c { top: auto; bottom: var(--cy); }
+  .so-computador { display: block; }
+  .so-celular { display: none; }
+}

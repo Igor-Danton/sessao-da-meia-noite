@@ -14,6 +14,8 @@
   --papel: #FFF6E3;
   --papel-sombra: #EBDDBF;
   --folha: #12523F;
+  --folha-clara: #3C8F5C;
+  --folha-veio: rgb(214 236 190 / 0.4);
   --noite: #0D1220;
   --rosa: #F9BFD3;
   --rosa-fundo: #E982A8;
@@ -25,13 +27,16 @@
   /* Pétalas */
   --flor-1: #4F74DC;
   --flor-2: #7C9DF0;
-  --flor-3: #A99BE0;
-  --flor-4: #F3A9C8;
+  --flor-3: #B3A0E6;
+  --flor-4: #F0A6CC;
   --flor-5: #F4F8FF;
   --flor-miolo: #FFF6E3;
   --flor-veio: rgb(22 33 61 / 0.2);
-  --flor-sombra: rgb(22 33 61 / 0.35);
-  --flor-tinta: rgb(30 48 110 / 0.34);
+  --flor-sombra: rgb(22 33 61 / 0.42);
+  --flor-tinta: rgb(34 44 118 / 0.56);
+  --flor-luz: rgb(246 249 255 / 0.62);
+  --flor-nada: rgb(246 249 255 / 0);
+  --flor-fundo: #33479A;
 
   --sombra: rgb(8 12 26 / 0.34);
   --claro-fraco: rgb(255 246 227 / 0.22);
@@ -43,7 +48,6 @@
   --t-mini: 0.9375rem;
   --t-corpo: 1.0625rem;
   --t-medio: 1.25rem;
-  --t-mao: 1.5rem;
   --t-titulo: 1.75rem;
   --t-secao: clamp(3.25rem, 1.6rem + 8vw, 8rem);
 
@@ -415,43 +419,33 @@ h3 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03
   --altura: clamp(17rem, 48svh, 25rem);
   position: relative;
   display: block;
-  padding: var(--space-3) var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3) 3.5rem;
   background: var(--papel);
-  color: var(--tinta);
   box-shadow: 0 0.9rem 1.4rem var(--sombra);
   transform: rotate(var(--giro));
   transform-origin: 50% 0.2rem;
   cursor: inherit;
 }
 .polaroid img { width: min(var(--altura) * var(--proporcao), 70vw); height: var(--altura); object-fit: cover; background: var(--papel-sombra); }
-.legenda {
-  display: grid;
-  place-items: center;
-  width: min-content;
-  min-width: 100%;
-  min-height: 4.75rem;
-  padding: var(--space-3) var(--space-1) 0;
-  font-family: var(--mao);
-  font-size: var(--t-mao);
-  font-weight: 700;
-  line-height: 1.05;
-  text-align: center;
-  text-wrap: balance;
-}
 .pregador { position: absolute; z-index: 1; top: -0.9rem; left: calc(50% - 0.4rem); width: 0.8rem; height: 2.1rem; border-radius: 2px; background: linear-gradient(90deg, var(--arrakis) 48%, var(--brasa) 52%); box-shadow: 0 2px 4px var(--sombra); }
 
 .ampliada { width: 100%; max-width: none; height: 100dvh; max-height: none; padding: var(--space-4); border: 0; background: var(--folha); color: var(--papel); overflow: hidden; }
 .ampliada[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-4); }
 .ampliada::backdrop { background: var(--folha); }
-.ampliada figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-3); min-height: 0; pointer-events: none; }
+.ampliada figure { min-height: 0; pointer-events: none; }
 .ampliada img { width: 100%; height: 100%; object-fit: contain; }
-.ampliada figcaption { font-family: var(--mao); font-size: 2rem; font-weight: 700; line-height: 1.05; text-align: center; text-wrap: balance; }
 .ampliada-botoes { display: flex; justify-content: center; gap: var(--space-2); }
 
 /* ---------- 6. Trilha ---------- */
 
-.trilha-dentro { max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-10); display: grid; gap: var(--space-7); }
-.vitrola { position: relative; justify-self: center; width: min(82vw, 25rem); aspect-ratio: 1.36; }
+.cenario { position: absolute; inset: 0; transition: opacity 600ms; }
+.cenario canvas { position: sticky; top: 0; width: 100%; height: 100svh; }
+.lumos .cenario, .lumos .cenario-folha { opacity: 0; }
+.trilha-dentro { position: relative; max-width: var(--largura); margin-inline: auto; padding: var(--space-9) var(--lado) var(--space-10); display: grid; gap: var(--space-7); }
+.trilha h2 { text-shadow: 0 0.06em 0.3em var(--sombra); }
+.vitrola { position: relative; justify-self: center; width: min(82vw, 25rem); aspect-ratio: 1.36; margin-bottom: max(6rem, 100svh - 36rem); } /* sobra espaço para ver o cenário */
+.faixas { padding: var(--space-3); border-radius: 1rem; background: color-mix(in srgb, var(--noite) 80%, transparent); }
+.lumos .faixas { background: transparent; }
 .vitrola-capa { position: absolute; left: 0; top: 0; width: 73.5%; height: auto; aspect-ratio: 1; object-fit: cover; box-shadow: 0 1rem 2rem var(--sombra); }
 .disco {
   position: absolute;
@@ -499,9 +493,9 @@ h3 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03
 @keyframes pular { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 
 @media (min-width: 52rem) {
-  .trilha-dentro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }
+  .trilha-dentro { grid-template-columns: minmax(0, 24rem) minmax(0, 23rem); justify-content: space-between; column-gap: var(--space-6); align-items: start; } /* o cenário aparece no vão do meio */
   .trilha h2 { grid-column: 1 / -1; }
-  .vitrola { position: sticky; top: 14svh; width: min(100%, 30rem); }
+  .vitrola { position: sticky; top: 14svh; width: 100%; margin-bottom: 0; }
 }
 
 /* ---------- A caixinha ---------- */
@@ -572,7 +566,10 @@ h3 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03
 
 .folha { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--papel); overflow: hidden; }
 .folha::backdrop { background: transparent; }
+.cenario-folha { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.42; }
 .folha-dentro {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   overflow-y: auto;
   display: grid;
@@ -585,8 +582,8 @@ h3 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03
 .folha-topo { width: 100%; display: grid; gap: var(--space-2); touch-action: none; }
 .folha-capa { justify-self: center; width: min(100%, max(7rem, 100svh - 27.5rem)); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--raio); box-shadow: 0 1.25rem 2.5rem var(--sombra); }
 .folha-nome { width: 100%; min-height: 4.25rem; }
-.folha-titulo { font-size: var(--t-titulo); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
-.folha-artista { color: var(--claro-suave); }
+.folha-titulo { font-size: var(--t-titulo); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 0.05em 0.35em var(--sombra); }
+.folha-artista { color: var(--papel); text-shadow: 0 0.05em 0.35em var(--sombra); }
 .folha-progresso, .folha .volume { width: 100%; }
 .tempos { display: flex; justify-content: space-between; margin-top: calc(var(--space-2) * -1); font-size: var(--t-mini); color: var(--claro-suave); font-variant-numeric: tabular-nums; }
 .controles { display: flex; align-items: center; gap: var(--space-6); }
@@ -619,6 +616,36 @@ h3 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.03
 
 .pedido { display: grid; justify-items: center; padding: var(--space-9) var(--lado) var(--space-8); text-align: center; overflow-x: clip; }
 .pedido-texto { margin-top: var(--space-4); min-height: 3.5rem; max-width: 22rem; font-size: var(--t-medio); line-height: 1.4; color: var(--texto-suave); }
+.desejo-lugar { position: relative; display: grid; place-items: center; width: min(100%, 30rem); min-height: 14rem; padding-block: var(--space-5) var(--space-3); }
+.desejo { display: grid; grid-template-columns: 1fr; gap: var(--space-3); width: 100%; justify-items: center; }
+.desejo textarea {
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--space-1);
+  background: repeating-linear-gradient(transparent 0 2.3rem, var(--azul) 2.3rem calc(2.3rem + 2px)) 0 1rem, var(--papel);
+  color: var(--tinta);
+  font-family: var(--mao);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: calc(2.3rem + 2px);
+  resize: none;
+  transform: rotate(-1deg);
+}
+.desejo textarea::placeholder { color: var(--tinta-suave); opacity: 1; }
+.desejo textarea:focus-visible { outline: 4px solid var(--amarelo); outline-offset: 2px; }
+.desejo .botao-discreto { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.desejo-papel { position: relative; z-index: 2; max-width: 100%; padding: var(--space-4) var(--space-5); background: var(--papel); color: var(--tinta); font-family: var(--mao); font-size: 1.875rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; box-shadow: 0 0.75rem 1.5rem var(--sombra); transform: rotate(-2deg); }
+.desejo-flor { position: absolute; inset: -0.5rem 0 -1.5rem; width: 100%; height: calc(100% + 2rem); visibility: hidden; pointer-events: none; }
+.festa .desejo-flor { visibility: visible; }
+.calmo .desejo-flor { display: none; } /* parado, o papel com o pedido fica */
+.festa-flores { position: absolute; inset: auto 0 0; height: min(34rem, 78%); display: flex; justify-content: space-between; pointer-events: none; }
+.festa-flores canvas { width: clamp(13rem, 40vw, 30rem); height: 100%; }
+.festa-flores canvas:first-child { margin-left: clamp(-7rem, -12vw, -2rem); }
+.festa-flores canvas:last-child { margin-right: clamp(-7rem, -12vw, -2rem); }
+.calmo .festa-flores { visibility: hidden; }
+.calmo.festa .festa-flores { visibility: visible; }
+.pedido > :is(h2, .pedido-texto, .desejo-lugar, .bolo, .botao) { position: relative; z-index: 1; }
 .bolo { position: relative; width: min(100%, 34rem); margin: var(--space-7) 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .clarao { position: absolute; left: 50%; top: 2rem; width: min(150vw, 60rem); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle, var(--arrakis), transparent 62%); opacity: calc(var(--luz, 1) * 0.5); pointer-events: none; transition: opacity 400ms; }
 .velas { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 8rem; padding-inline: 9%; margin-bottom: -0.4rem; }
