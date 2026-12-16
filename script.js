@@ -150,15 +150,9 @@ function desenharHortensia(canvas) {
   }
 }
 
-const desenharTodas = () => document.querySelectorAll("[data-hortensia]").forEach(desenharHortensia);
-let larguraAnterior = innerWidth;
-addEventListener("resize", () => {
-  // No celular a barra de endereço muda só a altura: não precisa redesenhar.
-  if (innerWidth === larguraAnterior) return;
-  larguraAnterior = innerWidth;
-  desenharTodas();
-  recortarIngresso();
-});
+// Redesenha só quando o tamanho da flor muda (ao girar o celular, por exemplo).
+const vigiaFlores = new ResizeObserver((entradas) => entradas.forEach((e) => desenharHortensia(e.target)));
+document.querySelectorAll("[data-hortensia]").forEach((canvas) => vigiaFlores.observe(canvas));
 
 /* ---------- Chuva de pétalas ---------- */
 
@@ -277,6 +271,10 @@ function recortarIngresso() {
   corpo.style.clipPath = `polygon(0 0, 100% 0, ${borda(-1, corpo.offsetHeight - DENTE).reverse().join(", ")})`;
   canhoto.style.clipPath = `polygon(${borda(1, DENTE).join(", ")}, 100% 100%, 0 100%)`;
 }
+
+const vigiaIngresso = new ResizeObserver(recortarIngresso);
+vigiaIngresso.observe(corpo);
+vigiaIngresso.observe(canhoto);
 
 let rasgado = false;
 let arrasto = null;
@@ -669,6 +667,3 @@ $("sessao").inert = true;
 $("rodape").inert = true;
 audio.preload = "auto"; // só a música 1 carrega antes; as outras, quando ela escolher
 carregarFaixa(0);
-recortarIngresso();
-desenharTodas();
-document.fonts?.ready.then(recortarIngresso);

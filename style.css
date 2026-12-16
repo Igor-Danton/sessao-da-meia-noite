@@ -256,6 +256,12 @@ h2 {
   93% { transform: translateX(4px) rotate(1deg); }
 }
 
+/* Celular deitado: o botão vai para o lado do ingresso */
+@media (max-height: 30rem) {
+  .porta-conteudo { grid-auto-flow: column; align-items: center; }
+  .ingresso-corpo { height: 14rem; }
+}
+
 /* ---------- 2. Cartaz ---------- */
 
 .cartaz {
