@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sessão especial: Millena, 17</title>
+  <meta name="description" content="Tem um ingresso esperando por você.">
+  <meta property="og:title" content="Um ingresso para a Millena">
+  <meta property="og:description" content="Sessão especial, Sala 16. Assento: o melhor da casa.">
+  <meta property="og:type" content="website">
+  <!-- O site tem fotos pessoais: pede aos buscadores para não listarem a página. -->
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="theme-color" content="#2A1733">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cg fill='%23A99BE0'%3E%3Ccircle cx='-6' cy='-6' r='8'/%3E%3Ccircle cx='6' cy='-6' r='8'/%3E%3Ccircle cx='-6' cy='6' r='8'/%3E%3Ccircle cx='6' cy='6' r='8'/%3E%3C/g%3E%3Ccircle r='3' fill='%23F6EEDD'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..800,0..100,0..1&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js", "na-porta");</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. INGRESSO -->
+  <section class="porta" id="porta" aria-label="Ingresso">
+    <div class="cortina cortina-esq" aria-hidden="true"></div>
+    <div class="cortina cortina-dir" aria-hidden="true"></div>
+
+    <div class="porta-conteudo">
+      <div class="ingresso">
+        <div class="ingresso-corpo" id="ingresso-corpo">
+          <canvas class="ingresso-flor" data-hortensia="46" aria-hidden="true"></canvas>
+          <p class="ingresso-sessao">Sessão especial</p>
+          <p class="ingresso-nome">Millena, <span>17</span></p>
+          <dl class="ingresso-dados">
+            <div><dt>Sala</dt><dd>16</dd></div>
+            <div><dt>Assento</dt><dd>o melhor da casa</dd></div>
+          </dl>
+        </div>
+        <button class="ingresso-canhoto" id="canhoto" type="button" aria-label="Rasgar o ingresso e entrar na sessão">
+          <span class="canhoto-mao">puxe para rasgar</span>
+          <span class="canhoto-texto">Vale uma entrada, 16 de dezembro</span>
+        </button>
+      </div>
+      <button class="botao" id="entrar" type="button">Entrar na sessão</button>
+    </div>
+  </section>
+
+  <main id="sessao">
+
+    <!-- 2. CARTAZ -->
+    <section class="cartaz" aria-labelledby="titulo">
+      <canvas class="cartaz-flor" data-hortensia="150" aria-hidden="true"></canvas>
+      <div class="cartaz-texto">
+        <h1 id="titulo" tabindex="-1"><span class="titulo-nome">Millena,</span> <span class="titulo-idade">17</span></h1>
+        <p class="tagline">Em cartaz desde 16 de dezembro de 2009. Classificação: livre para ser feliz.</p>
+        <p class="selo">
+          <span class="estrelas" role="img" aria-label="Cinco de cinco estrelas">★★★★★</span>
+          <span class="selo-mao">crítica especializada (eu)</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. REVIEW (o texto da carta fica no topo do script.js) -->
+    <section class="review-secao" aria-labelledby="t-review">
+      <h2 id="t-review">Review do dia</h2>
+      <article class="review">
+        <div class="review-capa" aria-hidden="true">
+          <canvas data-hortensia="20"></canvas>
+          <span>Millena</span>
+        </div>
+        <header class="review-topo">
+          <h3>Millena <span class="ano">2009</span></h3>
+          <p class="review-nota">
+            <span class="estrelas" role="img" aria-label="Cinco de cinco estrelas">★★★★★</span>
+            <svg class="coracao" viewBox="0 0 24 24" role="img" aria-label="Curtido"><path d="M12 21C5 15.4 2 12 2 8.2 2 5.3 4.2 3 7 3c2 0 3.9 1.1 5 3 1.100-1.900 3-3 5-3 2.800 0 5 2.300 5 5.200 0 3.800-3 7.200-10 12.800Z"/></svg>
+          </p>
+          <p class="review-data">Assistido em <time datetime="2026-12-16">16 Dez 2026</time></p>
+        </header>
+        <div class="review-texto" id="carta"></div>
+        <p class="assinatura" id="assinatura"></p>
+      </article>
+    </section>
+
+    <!-- 4. ROLO DE FOTOS (as legendas ficam no topo do script.js) -->
+    <section class="fotos" aria-labelledby="t-fotos">
+      <div class="cabeca">
+        <h2 id="t-fotos">Rolo de fotos</h2>
+        <p>Arraste o varal para o lado e toque numa foto para ver inteira.</p>
+      </div>
+      <ul class="varal" id="varal"></ul>
+    </section>
+
+    <!-- 5. TRILHA SONORA -->
+    <section class="trilha" aria-labelledby="t-trilha">
+      <div class="trilha-dentro">
+        <h2 id="t-trilha">Trilha sonora</h2>
+        <div class="toca" id="toca">
+          <div class="disco" aria-hidden="true"></div>
+          <div class="agora" aria-live="polite">
+            <p class="agora-titulo" id="agora-titulo"></p>
+            <p class="agora-artista" id="agora-artista"></p>
+          </div>
+          <div class="progresso">
+            <input type="range" id="progresso" min="0" max="100" step="0.1" value="0" aria-label="Posição na música">
+            <p class="tempos"><span id="tempo-atual">0:00</span><span id="tempo-total">0:00</span></p>
+          </div>
+          <div class="controles">
+            <button type="button" id="anterior" class="controle" aria-label="Música anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.500v14H6zM19 5v14L9.500 12z"/></svg></button>
+            <button type="button" id="tocar" class="controle controle-principal" aria-label="Tocar">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4.500v15l12-7.500z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg>
+            </button>
+            <button type="button" id="proxima" class="controle" aria-label="Próxima música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 5H18v14h-2.500zM5 5v14l9.500-7z"/></svg></button>
+          </div>
+        </div>
+        <ol class="faixas" id="faixas"></ol>
+        <audio id="audio"></audio>
+      </div>
+    </section>
+
+    <!-- 6. CRÉDITOS FINAIS -->
+    <section class="creditos" aria-labelledby="t-creditos">
+      <h2 id="t-creditos">Créditos finais</h2>
+      <div class="creditos-tela" id="creditos-tela">
+        <dl class="creditos-rolo" id="creditos-rolo">
+          <div><dt>Estrelando</dt><dd>Millena<small>também conhecida como Mih, Lena, Guria e Dona moça</small></dd></div>
+          <div><dt>Figurino</dt><dd>calça de shopping do Patolino</dd></div>
+          <div><dt>Locações</dt><dd>o intervalo<br>a sala onde vimos Duna</dd></div>
+          <div><dt>Catering</dt><dd>qualquer chocolate, menos o amargo</dd></div>
+          <div><dt>Direção de arte</dt><dd>as hortênsias</dd></div>
+          <div><dt>Agradecimentos especiais</dt><dd>Hogwarts<br>Nárnia<br>Arrakis<br>e o capitão<small>oh captain, my captain</small></dd></div>
+          <div class="producao"><dt>Uma produção de</dt><dd>Igor</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="botao-discreto" id="creditos-botao" hidden>Pausar créditos</button>
+    </section>
+
+    <!-- 7. CENA PÓS-CRÉDITOS -->
+    <section class="pos" aria-labelledby="t-pos">
+      <div class="pos-texto">
+        <h2 id="t-pos">Não saia ainda…</h2>
+        <p>Todo filme bom tem cena pós-créditos. Esta tem chapéu de pelúcia.</p>
+      </div>
+      <video id="video" controls playsinline preload="none" width="478" height="850"
+             poster="assets/video/capa-do-video.jpg" src="assets/video/cena-pos-creditos.mp4"
+             aria-label="Vídeo: Millena passeando pela loja com uma pelúcia na cabeça"></video>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape">
+    <button type="button" class="varinha" id="varinha" aria-label="Varinha mágica: toque três vezes">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path class="cabo" d="M8 41 28 21"/>
+        <path class="brilho" d="M34 4c1 6.500 3.500 9 10 10-6.500 1-9 3.500-10 10-1-6.500-3.500-9-10-10 6.500-1 9-3.500 10-10Z"/>
+      </svg>
+    </button>
+    <p>dizem que essa varinha ainda funciona</p>
+    <p class="so-leitor" id="feitico" aria-live="polite"></p>
+  </footer>
+
+  <button type="button" class="som" id="som" aria-label="Pausar música" hidden>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4.500v15l12-7.500z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg>
+  </button>
+
+  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+    <figure>
+      <img id="ampliada-img" src="assets/fotos/foto-1.jpg" loading="lazy" alt="">
+      <figcaption id="ampliada-legenda"></figcaption>
+    </figure>
+    <div class="ampliada-botoes">
+      <button type="button" class="botao-discreto" id="foto-anterior">Anterior</button>
+      <button type="button" class="botao-discreto" id="foto-fechar">Fechar</button>
+      <button type="button" class="botao-discreto" id="foto-proxima">Próxima</button>
+    </div>
+  </dialog>
+
+  <canvas class="petalas" id="petalas" aria-hidden="true"></canvas>
+  <noscript><p class="sem-js">Para rasgar o ingresso, ler a carta e ouvir a trilha, ative o JavaScript do navegador.</p></noscript>
+</body>
+</html>
