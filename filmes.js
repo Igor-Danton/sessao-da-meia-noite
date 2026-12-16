@@ -454,8 +454,9 @@ $("quadrinhos").append(...VARIANTES.map(({ nome, legenda: texto }) => {
 }));
 
 /* O escalador: visto de costas, andando de lado pela parede. Corpo em unidades; tam é o tamanho em pixels. */
-const ARANHA = { passada: 0.46, ciclo: 0.68 };
+const ARANHA = { passada: 0.46, ciclo: 0.68, maoDaTeia: [0.77, -0.39] };
 ARANHA.velocidade = ARANHA.passada / (0.6 * ARANHA.ciclo); // unidades por segundo, para a mão não escorregar na parede
+ARANHA.gingado = (s) => Math.sin((s / ARANHA.ciclo) * 6.283) * 0.045;
 function desenharEscalador(ctx, tam, s) {
   // Cada membro gruda na parede, o corpo passa por ele, e ele pula para a frente.
   const alvo = (fase) => {
@@ -476,7 +477,8 @@ function desenharEscalador(ctx, tam, s) {
     const pe = alvo(fasePe);
     const ombro = [0.15, lado * 0.19];
     const quadril = [-0.48, lado * 0.1];
-    const braco = dobrar(ombro, [0.5 + mao.dx, lado * (0.46 - mao.solto * 0.08)], 0.34, (a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    // Uma das mãos fica esticada para a frente, segurando a teia; a outra escala.
+    const braco = dobrar(ombro, lado < 0 ? ARANHA.maoDaTeia : [0.5 + mao.dx, 0.46 - mao.solto * 0.08], 0.34, (a, b) => Math.abs(b[1]) - Math.abs(a[1]));
     const perna = dobrar(quadril, [-0.64 + pe.dx, lado * (0.56 - pe.solto * 0.1)], 0.37, (a, b) => b[0] - a[0]);
     return [
       { inicio: quadril, ...perna, grossura: [0.2, 0.15], tintas: [TINTAS.cobalto, TINTAS.heroi], mao: 0.1 },
@@ -507,7 +509,7 @@ function desenharEscalador(ctx, tam, s) {
 
   ctx.save();
   ctx.scale(tam, tam);
-  ctx.rotate(Math.sin((s / ARANHA.ciclo) * 6.283) * 0.045);
+  ctx.rotate(ARANHA.gingado(s));
   ctx.lineCap = ctx.lineJoin = "round";
   // Três passadas: sombra na parede, contorno de quadrinho e cor.
   for (const [tinta, sobra, dx, dy, opaco] of [[TINTAS.noite, 0.05, 0.05, 0.09, 0.35], [TINTAS.papel, 0.1, 0, 0, 1], [TINTAS.noite, 0.04, 0, 0, 1]]) {
@@ -681,12 +683,29 @@ const teias = (() => {
       escalada = null;
       return;
     }
-    // O fio que ele deixa preso no canto
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(0, escalada.y - tam * 0.5);
-    ctx.quadraticCurveTo(x * 0.5, escalada.y + tam * 0.22 + Math.sin(s * 5) * 8, x - tam * 0.55, escalada.y);
-    ctx.stroke();
+    // A teia sai da mão dele, gruda na parede lá na frente e ele vai se puxando por ela.
+    const [mx, my] = ARANHA.maoDaTeia;
+    const giro = ARANHA.gingado(s);
+    const maoX = x + (mx * Math.cos(giro) - my * Math.sin(giro)) * tam;
+    const maoY = escalada.y + (mx * Math.sin(giro) + my * Math.cos(giro)) * tam;
+    const alvoX = largura - 6;
+    const alvoY = escalada.y - tam * 0.95;
+    const disparo = limitar(0, 1, (s - 0.5) / 0.22);
+    if (disparo > 0 && maoX < alvoX) {
+      const pontaX = maoX + (alvoX - maoX) * disparo;
+      const pontaY = maoY + (alvoY - maoY) * disparo;
+      const treme = Math.sin(s * 26) * 16 * Math.exp(-(s - 0.5) * 3);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(maoX, maoY);
+      ctx.quadraticCurveTo((maoX + pontaX) / 2, (maoY + pontaY) / 2 + treme, pontaX, pontaY);
+      ctx.stroke();
+    }
+    const grudou = limitar(0, 1, (s - 0.7) / 0.25) * limitar(0, 1, 1 - (maoX - alvoX) / (tam * 1.2)); // encolhe quando ele passa
+    if (grudou > 0) {
+      ctx.lineWidth = 2.2;
+      desenharTeia(alvoX, alvoY, tam * 0.36 * grudou, escalada.raios, true, 4);
+    }
     ctx.translate(x, escalada.y);
     desenharEscalador(ctx, tam, s);
   }
@@ -707,7 +726,7 @@ const teias = (() => {
     escalar() {
       if (escalada) return;
       const folga = innerHeight * 0.42;
-      escalada = { inicio: gsap.ticker.time, y: limitar(folga, altura - folga * 0.6, innerHeight * 0.5 - herois.getBoundingClientRect().top) };
+      escalada = { inicio: gsap.ticker.time, raios: novosRaios(9), y: limitar(folga, altura - folga * 0.6, innerHeight * 0.5 - herois.getBoundingClientRect().top) };
     },
     // x e y em relação à cena
     lancar(x, y) {
