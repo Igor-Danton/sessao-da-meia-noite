@@ -13,6 +13,9 @@ Que esse ano seja a definição de absolute cinema pro max. Parabéns, Dona moç
 
 const ASSINATURA = "— Igor";
 
+// O trecho da carta que ganha marca-texto (precisa estar escrito igual na carta).
+const GRITO = "SOU SUA FÃ OK";
+
 // As legendas das polaroids, na ordem das fotos (foto-1 a foto-5).
 const LEGENDAS = [
   "pose de protagonista",
@@ -21,6 +24,13 @@ const LEGENDAS = [
   "a foto séria que durou dois segundos",
   "absolute cinema pro max",
 ];
+
+// As frases das duas fitas que correm na tela.
+const FITA_AMARELA = ["Mih", "Lena", "Guria", "Dona moça", "Millena"];
+const FITA_LARANJA = ["calça do Patolino", "qualquer chocolate, menos o amargo", "sessão de Duna", "oh captain, my captain", "nos vemos no intervalo"];
+
+// Volume da primeira música, de 0 a 100.
+const VOLUME_INICIAL = 40;
 
 /* =====================================================================
    FOTOS E MÚSICAS
@@ -40,46 +50,78 @@ const FOTOS = [
     alt: "Montagem: duas cenas de Duna na tela do cinema e, no meio, Millena e Igor no espelho de uma loja" },
 ];
 
+// capa: arquivo em assets/capas. cor: fundo da cena e da caixinha enquanto a música toca.
 const MUSICAS = [
-  { arquivo: "01-disritmia.mp3", titulo: "Disritmia", artista: "Casuarina", segundos: 184 },
-  { arquivo: "02-this-i-love.mp3", titulo: "This I Love", artista: "Guns N' Roses", segundos: 334 },
-  { arquivo: "03-505.mp3", titulo: "505", artista: "Arctic Monkeys", segundos: 254 },
-  { arquivo: "04-purple-rain.mp3", titulo: "Purple Rain", artista: "Prince", segundos: 522 },
-  { arquivo: "05-carolina-carol-bela.mp3", titulo: "Carolina, Carol Bela", artista: "Toquinho e Jorge Ben Jor", segundos: 188 },
-  { arquivo: "06-carta-ao-tempo.mp3", titulo: "Carta ao Tempo", artista: "TakaB e Anny", segundos: 177 },
-  { arquivo: "07-i-wanna-be-yours.mp3", titulo: "I Wanna Be Yours", artista: "Arctic Monkeys", segundos: 184 },
-  { arquivo: "08-love-me.mp3", titulo: "Love Me", artista: "Elvis Presley", segundos: 164 },
-  { arquivo: "09-my-kind-of-woman.mp3", titulo: "My Kind of Woman", artista: "Mac DeMarco", segundos: 191 },
-  { arquivo: "10-no-1-party-anthem.mp3", titulo: "No. 1 Party Anthem", artista: "Arctic Monkeys", segundos: 243 },
-  { arquivo: "11-sign-of-the-times.mp3", titulo: "Sign of the Times", artista: "Harry Styles", segundos: 341 },
-  { arquivo: "12-this-is-what-slow-dancing-feels-like.mp3", titulo: "this is what slow dancing feels like", artista: "JVKE", segundos: 147 },
+  { arquivo: "01-disritmia.mp3", capa: "01.jpg", cor: "#A0330F", titulo: "Disritmia", artista: "Casuarina", segundos: 184 },
+  { arquivo: "02-this-i-love.mp3", capa: "02.jpg", cor: "#6B1219", titulo: "This I Love", artista: "Guns N' Roses", segundos: 334 },
+  { arquivo: "03-505.mp3", capa: "03.jpg", cor: "#4C4B10", titulo: "505", artista: "Arctic Monkeys", segundos: 254 },
+  { arquivo: "04-purple-rain.mp3", capa: "04.jpg", cor: "#94420F", titulo: "Purple Rain", artista: "Prince", segundos: 522 },
+  { arquivo: "05-carolina-carol-bela.mp3", capa: "05.jpg", cor: "#3F6B1E", titulo: "Carolina, Carol Bela", artista: "Toquinho e Jorge Ben Jor", segundos: 188 },
+  { arquivo: "06-carta-ao-tempo.mp3", capa: "06.jpg", cor: "#123FA8", titulo: "Carta ao Tempo", artista: "TakaB e Anny", segundos: 177 },
+  { arquivo: "07-i-wanna-be-yours.mp3", capa: "07.jpg", cor: "#22343D", titulo: "I Wanna Be Yours", artista: "Arctic Monkeys", segundos: 184 },
+  { arquivo: "08-love-me.mp3", capa: "08.jpg", cor: "#A33F22", titulo: "Love Me", artista: "Elvis Presley", segundos: 164 },
+  { arquivo: "09-my-kind-of-woman.mp3", capa: "09.jpg", cor: "#1B625C", titulo: "My Kind of Woman", artista: "Mac DeMarco", segundos: 191 },
+  { arquivo: "10-no-1-party-anthem.mp3", capa: "10.jpg", cor: "#3A3F47", titulo: "No. 1 Party Anthem", artista: "Arctic Monkeys", segundos: 243 },
+  { arquivo: "11-sign-of-the-times.mp3", capa: "11.jpg", cor: "#8A4F36", titulo: "Sign of the Times", artista: "Harry Styles", segundos: 341 },
+  { arquivo: "12-this-is-what-slow-dancing-feels-like.mp3", capa: "12.jpg", cor: "#7A1F45", titulo: "this is what slow dancing feels like", artista: "JVKE", segundos: 147 },
 ];
 
 /* =====================================================================
    A partir daqui é o funcionamento do site
    ===================================================================== */
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 const $ = (id) => document.getElementById(id);
+const todos = (seletor, onde = document) => [...onde.querySelectorAll(seletor)];
 const raiz = document.documentElement;
-const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
-const limitar = (v, min, max) => Math.min(max, Math.max(min, v));
-const entre = (min, max) => min + Math.random() * (max - min);
+const calmo = raiz.classList.contains("calmo"); // decidido no <head>
+const limitar = gsap.utils.clamp;
+const entre = gsap.utils.random;
 const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const cor = (nome) => getComputedStyle(raiz).getPropertyValue(nome).trim();
 
+// Liga uma função a cada quadro só enquanto o elemento está na tela.
+function enquantoVisivel(elemento, funcao) {
+  let ligada = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === ligada) return;
+    ligada = e.isIntersecting;
+    if (ligada) gsap.ticker.add(funcao);
+    else gsap.ticker.remove(funcao);
+  }).observe(elemento);
+}
+
+// Velocidade da rolagem da página, suavizada. Usada pelas fitas e pelo varal.
+let velocidade = 0;
+let rolagemAnterior = 0;
+gsap.ticker.add((_, dt) => {
+  const bruta = ((scrollY - rolagemAnterior) / Math.max(dt, 1)) * 1000;
+  rolagemAnterior = scrollY;
+  velocidade += (bruta - velocidade) * 0.15;
+});
+
+/* ---------- Animações: ligar e desligar ---------- */
+
+$("troca-rodape").textContent = calmo ? "Ligar animações" : "Desligar animações";
+todos(".troca-animacao").forEach((botao) => botao.addEventListener("click", () => {
+  try {
+    localStorage.setItem("animacoes", calmo ? "ligadas" : "desligadas");
+  } catch (erro) {
+    console.error("O navegador não deixou guardar a escolha de animações", erro);
+  }
+  location.reload();
+}));
+
 /* ---------- Hortênsias ---------- */
 
-const CORES_FLOR = ["--lilas", "--lilas-claro", "--lilas-fundo", "--azul", "--azul-claro"].map(cor);
-const CORES_OURO = ["--ouro", "--ouro-claro", "--areia"].map(cor);
-const COR_MIOLO = cor("--papel");
-const COR_VEIO = cor("--veio");
-const COR_SOMBRA = cor("--sombra-flor");
-const COR_FUNDO = cor("--veludo");
+const CORES_FLOR = [1, 2, 3, 4, 5].map((n) => cor(`--flor-${n}`));
+const CORES_OURO = ["--amarelo", "--arrakis", "--papel"].map(cor);
 
-// Uma flor de hortênsia: quatro pétalas largas que se encostam, com um miolo pequeno.
 function desenharFlor(ctx, raio, preenchimento, petalas = 4) {
   ctx.fillStyle = preenchimento;
-  ctx.strokeStyle = COR_VEIO;
+  ctx.strokeStyle = cor("--flor-veio");
   ctx.lineWidth = Math.max(0.5, raio * 0.028);
   for (let i = 0; i < petalas; i++) {
     ctx.save();
@@ -99,12 +141,39 @@ function desenharFlor(ctx, raio, preenchimento, petalas = 4) {
   if (petalas === 4) {
     ctx.beginPath();
     ctx.arc(0, 0, raio * 0.1, 0, Math.PI * 2);
-    ctx.fillStyle = COR_MIOLO;
+    ctx.fillStyle = cor("--flor-miolo");
     ctx.fill();
   }
 }
 
-// Gerador com semente: o buquê fica igual a cada visita e a cada redimensionamento.
+// Cada flor é desenhada uma vez só, num molde; depois o molde é carimbado na tela.
+function fazerMolde(preenchimento, { petalas = 4, sombra = false, escura = false } = {}) {
+  const molde = document.createElement("canvas");
+  molde.width = molde.height = 144;
+  const ctx = molde.getContext("2d");
+  ctx.translate(72, petalas === 1 ? 128 : 72);
+  if (sombra) {
+    ctx.shadowColor = cor("--flor-sombra");
+    ctx.shadowBlur = 9;
+    ctx.shadowOffsetY = 4;
+  }
+  const raio = petalas === 1 ? 108 : 60;
+  desenharFlor(ctx, raio, preenchimento, petalas);
+  if (escura) {
+    ctx.shadowColor = "transparent";
+    ctx.globalCompositeOperation = "source-atop";
+    ctx.fillStyle = cor("--flor-tinta");
+    ctx.fillRect(-80, -80, 160, 160);
+  }
+  return molde;
+}
+
+const MOLDES_BUQUE = CORES_FLOR.map((c) => ({
+  clara: fazerMolde(c, { sombra: true }),
+  escura: fazerMolde(c, { sombra: true, escura: true }),
+}));
+
+// Gerador com semente: o buquê fica igual a cada visita.
 function sorteioFixo(semente) {
   let s = semente;
   return () => {
@@ -113,46 +182,107 @@ function sorteioFixo(semente) {
   };
 }
 
-function desenharHortensia(canvas) {
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (!w || !h) return;
-  const escala = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = w * escala;
-  canvas.height = h * escala;
+// Um buquê que floresce, balança no vento, foge do dedo e se desmancha.
+// lugar(largura, altura) devolve o centro e o raio dentro do canvas.
+function criarBuque(canvas, { total, lugar, vivo = false }) {
   const ctx = canvas.getContext("2d");
-  ctx.scale(escala, escala);
-
-  const total = Number(canvas.dataset.hortensia);
   const sorteio = sorteioFixo(total * 97 + 16);
-  const raioBuque = Math.min(w, h) * 0.42;
-  const raioFlor = (raioBuque / Math.sqrt(total)) * 1.75;
+  const buque = { espalhar: 0, dedo: null };
+  let largura = 0;
+  let altura = 0;
+  let inicio = vivo ? Infinity : -Infinity;
 
-  // Distribuição em espiral, de fora para dentro, para o centro ficar por cima.
-  for (let i = total - 1; i >= 0; i--) {
+  // De fora para dentro, para o centro ficar por cima.
+  const flores = Array.from({ length: total }, (_, n) => {
+    const i = total - 1 - n;
     const distancia = Math.sqrt((i + 0.5) / total);
     const angulo = i * 2.39996;
-    const x = w / 2 + Math.cos(angulo) * distancia * raioBuque + (sorteio() - 0.5) * raioFlor * 0.5;
-    const y = h / 2 + Math.sin(angulo) * distancia * raioBuque * 0.94 + (sorteio() - 0.5) * raioFlor * 0.5;
-    const tamanho = raioFlor * (1.06 - distancia * 0.24) * (0.9 + sorteio() * 0.2);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(sorteio() * Math.PI);
-    ctx.shadowColor = COR_SOMBRA;
-    ctx.shadowBlur = raioFlor * 0.35 * escala;
-    ctx.shadowOffsetY = raioFlor * 0.12 * escala;
-    desenharFlor(ctx, tamanho, CORES_FLOR[Math.floor(sorteio() * CORES_FLOR.length)]);
-    // As flores da borda ficam na sombra, o que dá volume ao buquê.
-    ctx.shadowColor = "transparent";
-    ctx.globalAlpha = Math.max(0, distancia - 0.45) * 0.75;
-    desenharFlor(ctx, tamanho, COR_FUNDO);
-    ctx.restore();
+    const molde = MOLDES_BUQUE[Math.floor(sorteio() * MOLDES_BUQUE.length)];
+    return {
+      x: Math.cos(angulo) * distancia + (sorteio() - 0.5) * 0.06,
+      y: Math.sin(angulo) * distancia * 0.94 + (sorteio() - 0.5) * 0.06,
+      tamanho: (1.06 - distancia * 0.24) * (0.9 + sorteio() * 0.2),
+      molde: distancia > 0.78 ? molde.escura : molde.clara,
+      giro: sorteio() * Math.PI,
+      fase: sorteio() * 6.28,
+      espera: distancia * 0.9 + sorteio() * 0.35,
+      voo: { x: Math.cos(angulo) * (0.5 + sorteio()) - 0.25, y: -0.15 - sorteio() * 1.1, giro: (sorteio() - 0.5) * 9, forca: 0.5 + sorteio() * 0.9 },
+      dx: 0, dy: 0, vx: 0, vy: 0,
+    };
+  });
+
+  function desenhar(tempo, dt) {
+    const escala = Math.min(devicePixelRatio || 1, 2);
+    const { x: cx, y: topo, raio } = lugar(largura, altura);
+    const cy = topo + buque.espalhar * altura * 0.55; // desce junto com a rolagem, para dar tempo de ver as flores voando
+    const raioFlor = (raio / Math.sqrt(total)) * 1.75;
+    const passo = Math.min(dt / 1000, 0.05);
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.clearRect(0, 0, largura, altura);
+
+    for (const f of flores) {
+      const abrir = limitar(0, 1, (tempo - inicio - f.espera) / 0.75);
+      if (abrir <= 0) continue;
+      const cresceu = abrir === 1 ? 1 : 1 + 2.7 * (abrir - 1) ** 3 + 1.7 * (abrir - 1) ** 2;
+      const solta = limitar(0, 1, buque.espalhar * (1.1 + f.voo.forca) - 0.08) ** 1.4;
+      const vento = vivo ? Math.sin(tempo * 1.4 + f.fase + f.x * 2) : 0;
+      let x = cx + f.x * raio + vento * raio * 0.012 + f.voo.x * solta * largura * 0.8;
+      let y = cy + f.y * raio + vento * raio * 0.008 + f.voo.y * solta * altura * 0.5 + solta * solta * altura * 0.25;
+
+      if (vivo) {
+        if (buque.dedo) {
+          const longeX = x - buque.dedo.x;
+          const longeY = y - buque.dedo.y;
+          const longe = Math.hypot(longeX, longeY) || 1;
+          const alcance = raio * 0.55;
+          if (longe < alcance) {
+            const empurrao = (1 - longe / alcance) * 2600 * passo;
+            f.vx += (longeX / longe) * empurrao;
+            f.vy += (longeY / longe) * empurrao;
+          }
+        }
+        f.vx += (-f.dx * 70 - f.vx * 7) * passo;
+        f.vy += (-f.dy * 70 - f.vy * 7) * passo;
+        f.dx += f.vx * passo;
+        f.dy += f.vy * passo;
+        x += f.dx;
+        y += f.dy;
+      }
+
+      const lado = raioFlor * f.tamanho * cresceu * 2.4;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(f.giro + vento * 0.09 + f.dx * 0.02 + f.voo.giro * solta + (1 - abrir) * 2);
+      ctx.drawImage(f.molde, -lado / 2, -lado / 2, lado, lado);
+      ctx.restore();
+    }
   }
+
+  new ResizeObserver(() => {
+    const escala = Math.min(devicePixelRatio || 1, 2);
+    largura = canvas.clientWidth;
+    altura = canvas.clientHeight;
+    if (!largura || !altura) return;
+    canvas.width = largura * escala;
+    canvas.height = altura * escala;
+    desenhar(gsap.ticker.time, 0);
+  }).observe(canvas);
+
+  if (vivo) enquantoVisivel(canvas, desenhar);
+  buque.florescer = (espera = 0) => { if (vivo) inicio = gsap.ticker.time + espera; };
+  return buque;
 }
 
-// Redesenha só quando o tamanho da flor muda (ao girar o celular, por exemplo).
-const vigiaFlores = new ResizeObserver((entradas) => entradas.forEach((e) => desenharHortensia(e.target)));
-document.querySelectorAll("[data-hortensia]").forEach((canvas) => vigiaFlores.observe(canvas));
+const noCentro = (w, h) => ({ x: w / 2, y: h / 2, raio: Math.min(w, h) * 0.42 });
+const buqueIngresso = criarBuque($("flor-ingresso"), { total: 46, lugar: noCentro, vivo: !calmo });
+criarBuque($("flor-review"), { total: 20, lugar: noCentro });
+const buqueCartaz = criarBuque($("flor-cartaz"), {
+  total: 170,
+  vivo: !calmo,
+  lugar: (w, h) => (w >= 832
+    ? { x: w * 0.72, y: h * 0.47, raio: Math.min(w * 0.27, h * 0.42) }
+    : { x: w * 0.74, y: h * 0.15, raio: Math.min(w * 0.52, h * 0.22) }),
+});
 
 /* ---------- Chuva de pétalas ---------- */
 
@@ -160,19 +290,10 @@ const chuva = (() => {
   const canvas = $("petalas");
   const ctx = canvas.getContext("2d");
   let particulas = [];
-  let quadro = 0;
-  let anterior = 0;
+  let ligada = false;
 
-  // Cada cor vira dois moldes: a flor inteira e uma pétala solta.
-  const fazerMoldes = (cores) => cores.flatMap((c) => [4, 1].map((petalas) => {
-    const molde = document.createElement("canvas");
-    molde.width = molde.height = 96;
-    const m = molde.getContext("2d");
-    m.translate(48, petalas === 1 ? 84 : 48);
-    desenharFlor(m, petalas === 1 ? 70 : 44, c, petalas);
-    return molde;
-  }));
-  const moldes = { flor: fazerMoldes(CORES_FLOR), ouro: fazerMoldes(CORES_OURO) };
+  const moldesDe = (cores) => cores.flatMap((c) => [4, 1].map((petalas) => fazerMolde(c, { petalas })));
+  const moldes = { flor: moldesDe(CORES_FLOR), ouro: moldesDe(CORES_OURO) };
 
   function ajustar() {
     const escala = Math.min(devicePixelRatio || 1, 2);
@@ -181,9 +302,8 @@ const chuva = (() => {
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
   }
 
-  function passo(agora) {
-    const dt = Math.min((agora - anterior) / 1000, 0.1);
-    anterior = agora;
+  function passo(_, delta) {
+    const dt = Math.min(delta / 1000, 0.1);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     particulas = particulas.filter((p) => p.y < innerHeight + 60);
     for (const p of particulas) {
@@ -204,31 +324,34 @@ const chuva = (() => {
       ctx.drawImage(p.molde, -p.tamanho / 2, -p.tamanho / 2, p.tamanho, p.tamanho);
       ctx.restore();
     }
-    quadro = particulas.length ? requestAnimationFrame(passo) : 0;
+    if (!particulas.length) {
+      ligada = false;
+      gsap.ticker.remove(passo);
+    }
   }
 
   function soltar(novas) {
-    if (menosMovimento.matches) return;
+    if (calmo) return;
     particulas.push(...novas);
-    if (quadro) return;
+    if (ligada) return;
+    ligada = true;
     ajustar();
-    anterior = performance.now();
-    quadro = requestAnimationFrame(passo);
+    gsap.ticker.add(passo);
   }
 
   const nova = (tipo) => ({
-    molde: sortear(moldes[tipo]), tamanho: entre(16, 40), giro: entre(0, 6), rotacao: entre(-1.6, 1.6),
+    molde: sortear(moldes[tipo]), tamanho: entre(20, 48), giro: entre(0, 6), rotacao: entre(-1.6, 1.6),
     tempo: 0, fase: entre(0, 6), balanco: entre(1, 2.4), virada: entre(0.8, 2.2), queda: entre(120, 230), espera: 0,
   });
 
-  addEventListener("resize", () => quadro && ajustar());
+  addEventListener("resize", () => ligada && ajustar());
 
   return {
-    explosao(x, y, quantidade) {
+    explosao(x, y, quantidade, alcance = 1050) {
       soltar(Array.from({ length: quantidade }, () => {
         const angulo = entre(-Math.PI * 0.95, -Math.PI * 0.05);
-        const forca = entre(220, 1050);
-        return { ...nova("flor"), x: x + entre(-90, 90), y, vx: Math.cos(angulo) * forca, vy: Math.sin(angulo) * forca };
+        const forca = entre(alcance * 0.2, alcance);
+        return { ...nova("flor"), x: x + entre(-alcance, alcance) * 0.08, y, vx: Math.cos(angulo) * forca, vy: Math.sin(angulo) * forca };
       }));
     },
     queda(quantidade, duracao, tipo = "flor") {
@@ -245,6 +368,7 @@ const chuva = (() => {
 /* ---------- Ingresso ---------- */
 
 const porta = $("porta");
+const ingresso = $("ingresso");
 const corpo = $("ingresso-corpo");
 const canhoto = $("canhoto");
 const DENTE = 9; // metade da sobreposição entre as duas partes, igual a --dente no CSS
@@ -276,8 +400,24 @@ const vigiaIngresso = new ResizeObserver(recortarIngresso);
 vigiaIngresso.observe(corpo);
 vigiaIngresso.observe(canhoto);
 
+// O ingresso cai de cima, balança, flutua e acompanha o mouse.
+if (!calmo) {
+  gsap.from(ingresso, { y: () => -innerHeight, rotation: 22, duration: 1.5, ease: "elastic.out(1, 0.62)", delay: 0.15 });
+  gsap.from("#porta-acoes", { y: 90, autoAlpha: 0, duration: 0.8, ease: "back.out(1.8)", delay: 1 });
+  gsap.to("#porta-conteudo", { y: -10, rotation: 1.2, duration: 2.6, ease: "sine.inOut", repeat: -1, yoyo: true });
+  buqueIngresso.florescer(0.7);
+  const virarX = gsap.quickTo(ingresso, "rotationX", { duration: 0.6, ease: "power3" });
+  const virarY = gsap.quickTo(ingresso, "rotationY", { duration: 0.6, ease: "power3" });
+  porta.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || arrasto) return;
+    virarY((e.clientX / innerWidth - 0.5) * 26);
+    virarX((0.5 - e.clientY / innerHeight) * 18);
+  });
+}
+
 let rasgado = false;
 let arrasto = null;
+let ladoRasgo = 1;
 let ignorarClique = false;
 
 canhoto.addEventListener("pointerdown", (e) => {
@@ -286,26 +426,28 @@ canhoto.addEventListener("pointerdown", (e) => {
   ignorarClique = false;
   canhoto.setPointerCapture(e.pointerId);
   canhoto.classList.add("puxando");
+  gsap.killTweensOf(canhoto);
 });
 
 canhoto.addEventListener("pointermove", (e) => {
   if (!arrasto || rasgado) return;
   const dx = e.clientX - arrasto.x;
-  const dy = e.clientY - arrasto.y;
+  const dy = Math.max(0, e.clientY - arrasto.y);
   if (Math.hypot(dx, dy) > 8) ignorarClique = true;
-  const forca = limitar(Math.hypot(dx, Math.max(0, dy)) / 130, 0, 1.4);
-  arrasto.forca = forca;
+  arrasto.forca = limitar(0, 1.4, Math.hypot(dx, dy) / 130);
   // Primeiro ele abre pelo lado puxado, ainda preso no outro canto; depois solta.
-  const lado = dx < 0 ? -1 : 1;
-  const solto = Math.max(0, forca - 0.45);
-  canhoto.style.transformOrigin = lado > 0 ? "0% 0%" : "100% 0%";
-  canhoto.style.transform = `translate(${dx * solto * 0.7}px, ${Math.max(0, dy) * solto * 0.7}px) rotate(${lado * forca * 11}deg)`;
+  ladoRasgo = dx < 0 ? -1 : 1;
+  const solto = Math.max(0, arrasto.forca - 0.45) * 0.7;
+  gsap.set(canhoto, {
+    transformOrigin: ladoRasgo > 0 ? "0% 0%" : "100% 0%",
+    x: dx * solto, y: dy * solto, rotation: ladoRasgo * arrasto.forca * 11,
+  });
 });
 
 function devolverCanhoto() {
   arrasto = null;
   canhoto.classList.remove("puxando");
-  canhoto.style.transform = "";
+  gsap.to(canhoto, { x: 0, y: 0, rotation: 0, duration: calmo ? 0.01 : 0.9, ease: "elastic.out(1, 0.4)" });
 }
 canhoto.addEventListener("pointerup", () => {
   if (!arrasto || rasgado) return;
@@ -326,46 +468,110 @@ canhoto.addEventListener("click", () => {
 });
 $("entrar").addEventListener("click", rasgar);
 
+function liberarSessao() {
+  raiz.classList.remove("na-porta");
+  $("sessao").inert = false;
+  $("rodape").inert = false;
+  scrollTo(0, 0);
+}
+
+function terminarAbertura() {
+  porta.remove();
+  ScrollTrigger.refresh();
+  $("titulo").focus({ preventScroll: true });
+  mostrarMini();
+}
+
 function rasgar() {
   if (rasgado) return;
   rasgado = true;
   tocarFaixa(0); // precisa acontecer dentro do gesto dela
 
-  const calmo = menosMovimento.matches;
-  if (!calmo) {
-    const caixa = canhoto.getBoundingClientRect();
-    const lado = canhoto.style.transformOrigin.startsWith("100%") ? -1 : 1;
-    canhoto.animate(
-      [
-        { transform: canhoto.style.transform || "none" },
-        { transform: `translate(${lado * 70}px, 110vh) rotate(${lado * 48}deg)` },
-      ],
-      { duration: 1100, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)", fill: "forwards" },
-    );
-    chuva.explosao(caixa.left + caixa.width / 2, caixa.top, 80);
-    chuva.queda(45, 2.5);
+  if (calmo) {
+    liberarSessao();
+    terminarAbertura();
+    return;
   }
 
-  porta.classList.add("aberta");
-  raiz.classList.remove("na-porta");
-  $("sessao").inert = false;
-  $("rodape").inert = false;
-  scrollTo(0, 0);
-  setTimeout(() => {
-    porta.remove();
-    $("titulo").focus({ preventScroll: true });
-    som.hidden = false;
-    vigiaSom.observe($("toca"));
-    vigiaSom.observe(video);
-    if (!calmo) iniciarCreditos();
-  }, calmo ? 300 : 2200);
+  const caixa = canhoto.getBoundingClientRect();
+  chuva.explosao(caixa.left + caixa.width / 2, caixa.top, 90);
+
+  const sessao = $("sessao");
+  const numero = $("contagem-numero");
+  const meio = innerHeight / 2;
+  const alcance = Math.hypot(innerWidth / 2, meio) + 20;
+  const idade = { n: 0 };
+  let mostrado = 0;
+
+  const abertura = gsap.timeline();
+  abertura
+    .to(canhoto, { x: ladoRasgo * 110, y: innerHeight, rotation: ladoRasgo * 55, duration: 0.9, ease: "power2.in" }, 0)
+    .to("#porta-acoes", { autoAlpha: 0, y: 40, duration: 0.25 }, 0)
+    .to(corpo, { y: -innerHeight, rotation: -14, duration: 0.8, ease: "back.in(1.4)" }, 0.2)
+    // A tela escura do rolo de filme fecha sobre o laranja
+    .fromTo("#contagem", { autoAlpha: 1, clipPath: `circle(0px at 50% ${meio}px)` },
+      { clipPath: `circle(${alcance}px at 50% ${meio}px)`, duration: 0.6, ease: "power2.inOut" }, 0.75)
+    .add(montarCenas, 1.4)
+    // De 0 a 17, de 2009 a 2026
+    .to(idade, {
+      n: 17,
+      duration: 3,
+      ease: "power1.inOut",
+      onUpdate() {
+        const n = Math.round(idade.n);
+        if (n === mostrado) return;
+        mostrado = n;
+        numero.textContent = n;
+        $("contagem-ano").textContent = 2009 + n;
+        gsap.fromTo(numero, { scale: 1.22 }, { scale: 1, duration: 0.2, overwrite: true });
+      },
+    }, 1.45)
+    .to(".contagem-alvo", { "--varre": "1080deg", duration: 3, ease: "power1.inOut", modifiers: { "--varre": (v) => `${parseFloat(v) % 360}deg` } }, 1.45)
+    .to(numero, { scale: 1.35, color: cor("--amarelo"), duration: 0.35, ease: "back.out(3)" }, 4.5)
+    .add(() => {
+      liberarSessao();
+      ScrollTrigger.refresh();
+      gsap.set(sessao, { position: "relative", zIndex: Number(cor("--z-sessao")) });
+      entrarNoCartaz();
+      chuva.queda(50, 3);
+    }, 4.9)
+    .fromTo(sessao, { clipPath: `circle(0px at 50% ${meio}px)` },
+      { clipPath: `circle(${alcance}px at 50% ${meio}px)`, duration: 1, ease: "power2.inOut" }, 4.9)
+    .add(() => {
+      gsap.set(sessao, { clearProps: "clipPath,position,zIndex" });
+      terminarAbertura();
+    });
+
+  // Antes da hora, a sessão fica escondida atrás da porta. Um toque acelera a contagem.
+  porta.addEventListener("pointerdown", () => abertura.time() > 1 && abertura.timeScale(4));
 }
 
-/* ---------- Carta ---------- */
+/* ---------- Textos: fitas, carta e assinatura ---------- */
+
+const FLORZINHA = `<svg viewBox="-16 -16 32 32"><circle cx="-6" cy="-6" r="8"/><circle cx="6" cy="-6" r="8"/><circle cx="-6" cy="6" r="8"/><circle cx="6" cy="6" r="8"/></svg>`;
+function montarFita(rolo, frases) {
+  for (let n = 0; n < 4; n++) {
+    for (const frase of frases) {
+      const item = document.createElement("span");
+      item.textContent = frase;
+      item.insertAdjacentHTML("beforeend", FLORZINHA);
+      rolo.append(item);
+    }
+  }
+}
+montarFita(document.querySelector(".fita-a .fita-rolo"), FITA_AMARELA);
+montarFita(document.querySelector(".fita-b .fita-rolo"), FITA_LARANJA);
 
 for (const paragrafo of CARTA.trim().split(/\n\s*\n/)) {
   const p = document.createElement("p");
-  p.textContent = paragrafo.trim();
+  const [antes, ...depois] = paragrafo.trim().split(GRITO);
+  p.append(antes);
+  if (depois.length) {
+    const grito = document.createElement("strong");
+    grito.className = "grito";
+    grito.textContent = GRITO;
+    p.append(grito, depois.join(GRITO));
+  }
   $("carta").append(p);
 }
 $("assinatura").textContent = ASSINATURA;
@@ -376,7 +582,7 @@ const varal = $("varal");
 let varalArrastou = false;
 let pegada = null;
 
-FOTOS.forEach((foto, i) => {
+const polaroids = FOTOS.map((foto, i) => {
   const item = document.createElement("li");
   item.innerHTML = `
     <svg class="corda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q50 40 100 6"/></svg>
@@ -397,6 +603,7 @@ FOTOS.forEach((foto, i) => {
   item.querySelector(".legenda").textContent = LEGENDAS[i] ?? "";
   botao.addEventListener("click", () => !varalArrastou && abrirFoto(i));
   varal.append(item);
+  return { botao, img, repouso: foto.giro, angulo: foto.giro, giro: 0, fase: i * 1.7 };
 });
 
 // No toque a rolagem é nativa; com o mouse, o varal também pode ser arrastado.
@@ -418,29 +625,65 @@ addEventListener("pointerup", () => {
   varal.classList.remove("arrastando");
 });
 
+// Cada polaroid é um pêndulo: a rolagem empurra, a gravidade traz de volta.
+function ligarPendulos() {
+  let anterior = varal.scrollLeft;
+  enquantoVisivel(varal, (tempo, delta) => {
+    const dt = Math.min(delta / 1000, 0.04);
+    const empurrao = ((varal.scrollLeft - anterior) / Math.max(dt, 0.001)) * 0.55 + velocidade * 0.09;
+    anterior = varal.scrollLeft;
+    for (const p of polaroids) {
+      const vento = Math.sin(tempo * 1.1 + p.fase) * 1.1;
+      p.giro += (limitar(-900, 900, empurrao) - (p.angulo - p.repouso - vento) * 38 - p.giro * 2.4) * dt;
+      p.angulo = limitar(-26, 26, p.angulo + p.giro * dt);
+      p.botao.style.transform = `rotate(${p.angulo.toFixed(2)}deg)`;
+    }
+  });
+  polaroids.forEach((p) => p.botao.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") p.giro += e.movementX >= 0 ? 46 : -46;
+  }));
+}
+
 const ampliada = $("ampliada");
+const ampliadaImg = $("ampliada-img");
 let fotoAberta = 0;
-function mostrarFoto(i) {
+function mostrarFoto(i, sentido = 0) {
   fotoAberta = (i + FOTOS.length) % FOTOS.length;
   const foto = FOTOS[fotoAberta];
-  const img = $("ampliada-img");
-  img.width = foto.largura;
-  img.height = foto.altura;
-  img.src = `assets/fotos/${foto.arquivo}`;
-  img.alt = foto.alt;
+  ampliadaImg.width = foto.largura;
+  ampliadaImg.height = foto.altura;
+  ampliadaImg.src = `assets/fotos/${foto.arquivo}`;
+  ampliadaImg.alt = foto.alt;
   $("ampliada-legenda").textContent = LEGENDAS[fotoAberta] ?? "";
+  if (sentido && !calmo) {
+    gsap.fromTo(ampliadaImg, { x: sentido * innerWidth * 0.7, y: 0, scale: 1, rotation: sentido * 14 }, { x: 0, rotation: 0, duration: 0.6, ease: "back.out(1.3)", overwrite: true });
+  }
 }
 function abrirFoto(i) {
+  const origem = polaroids[i].img.getBoundingClientRect();
   mostrarFoto(i);
   ampliada.showModal();
+  if (calmo) return;
+  // A foto voa do varal até o lugar
+  gsap.set(ampliadaImg, { clearProps: "transform" });
+  const destino = ampliadaImg.getBoundingClientRect();
+  gsap.from(ampliadaImg, {
+    x: origem.left + origem.width / 2 - (destino.left + destino.width / 2),
+    y: origem.top + origem.height / 2 - (destino.top + destino.height / 2),
+    scale: origem.height / destino.height,
+    rotation: polaroids[i].angulo,
+    duration: 0.7,
+    ease: "back.out(1.2)",
+  });
+  gsap.from("#ampliada-legenda, .ampliada-botoes", { y: 40, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.25, ease: "back.out(1.8)" });
 }
-$("foto-anterior").addEventListener("click", () => mostrarFoto(fotoAberta - 1));
-$("foto-proxima").addEventListener("click", () => mostrarFoto(fotoAberta + 1));
+$("foto-anterior").addEventListener("click", () => mostrarFoto(fotoAberta - 1, -1));
+$("foto-proxima").addEventListener("click", () => mostrarFoto(fotoAberta + 1, 1));
 $("foto-fechar").addEventListener("click", () => ampliada.close());
 ampliada.addEventListener("click", (e) => e.target === ampliada && ampliada.close());
 ampliada.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") mostrarFoto(fotoAberta - 1);
-  if (e.key === "ArrowRight") mostrarFoto(fotoAberta + 1);
+  if (e.key === "ArrowLeft") mostrarFoto(fotoAberta - 1, -1);
+  if (e.key === "ArrowRight") mostrarFoto(fotoAberta + 1, 1);
 });
 
 /* ---------- Trilha sonora ---------- */
@@ -448,15 +691,24 @@ ampliada.addEventListener("keydown", (e) => {
 const audio = $("audio");
 const video = $("video");
 const progresso = $("progresso");
-const som = $("som");
+const mini = $("mini");
+const miniCartao = $("mini-cartao");
+const miniSeguir = $("mini-seguir");
+const barraMini = miniCartao.querySelector(".mini-progresso i");
+const folha = $("folha");
 let faixa = 0;
 let arrastandoTempo = false;
+let seguirVisivel = false;
 
 const relogio = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const enderecoCapa = (musica) => `assets/capas/${musica.capa}`;
+const escrever = (seletor, texto) => todos(seletor).forEach((el) => { el.textContent = texto; });
+const proximaMusica = () => MUSICAS[(faixa + 1) % MUSICAS.length];
 
 const botoesFaixa = MUSICAS.map((musica, i) => {
   const item = document.createElement("li");
-  item.innerHTML = `<button type="button"><span class="faixa-titulo"></span><span class="faixa-artista"></span><span class="faixa-tempo"></span></button>`;
+  item.innerHTML = `<button type="button"><img alt="" loading="lazy" width="52" height="52"><span class="faixa-titulo"></span><span class="faixa-artista"></span><span class="faixa-fim"><span class="faixa-tempo"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span></button>`;
+  item.querySelector("img").src = enderecoCapa(musica);
   item.querySelector(".faixa-titulo").textContent = musica.titulo;
   item.querySelector(".faixa-artista").textContent = musica.artista;
   item.querySelector(".faixa-tempo").textContent = relogio(musica.segundos);
@@ -469,56 +721,164 @@ const botoesFaixa = MUSICAS.map((musica, i) => {
 function carregarFaixa(i) {
   faixa = (i + MUSICAS.length) % MUSICAS.length;
   const musica = MUSICAS[faixa];
+  const seguinte = proximaMusica();
   const endereco = `assets/musicas/${musica.arquivo}`;
   if (audio.getAttribute("src") !== endereco) audio.src = endereco;
   else audio.currentTime = 0;
-  $("agora-titulo").textContent = musica.titulo;
-  $("agora-artista").textContent = musica.artista;
+
+  raiz.style.setProperty("--capa", musica.cor);
+  miniCartao.style.setProperty("--cor-cartao", musica.cor);
+  escrever("[data-titulo]", musica.titulo);
+  escrever("[data-artista]", musica.artista);
+  todos("[data-capa]").forEach((img) => { img.src = enderecoCapa(musica); });
+
+  miniSeguir.style.setProperty("--cor-seguinte", seguinte.cor);
+  miniSeguir.querySelector("img").src = enderecoCapa(seguinte);
+  miniSeguir.querySelector("b").textContent = seguinte.titulo;
+  $("seguir-capa").src = enderecoCapa(seguinte);
+  $("seguir-titulo").textContent = seguinte.titulo;
+
   mostrarTempo(0);
   botoesFaixa.forEach((b, n) => (n === faixa ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
   if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: musica.titulo, artist: musica.artista, album: "Sessão especial: Millena, 17" });
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: musica.titulo, artist: musica.artista, album: "Sessão especial: Millena, 17",
+      artwork: [{ src: new URL(enderecoCapa(musica), location.href).href, sizes: "480x480", type: "image/jpeg" }],
+    });
   }
 }
 
+// A troca no estilo Spotify: a caixinha nova sobe e empurra a antiga.
+function tocarFaixa(i) {
+  const trocar = !mini.hidden && !calmo;
+  const sentido = i < faixa ? -1 : 1;
+  let antiga = null;
+  if (trocar) {
+    mini.querySelector(".saindo")?.remove();
+    antiga = miniCartao.cloneNode(true);
+    antiga.classList.add("saindo");
+    antiga.inert = true;
+    antiga.removeAttribute("id");
+    todos("[id]", antiga).forEach((el) => el.removeAttribute("id"));
+    todos("[data-titulo], [data-artista], [data-capa], [data-volume]", antiga).forEach((el) => {
+      ["data-titulo", "data-artista", "data-capa", "data-volume"].forEach((nome) => el.removeAttribute(nome));
+    });
+    miniCartao.before(antiga);
+  }
+  esconderSeguir();
+  carregarFaixa(i);
+  tocar();
+  if (!trocar) return;
+
+  gsap.to(antiga, { y: -46, scale: 0.9, autoAlpha: 0, duration: 0.6, ease: "power2.in", onComplete: () => antiga.remove() });
+  gsap.fromTo(miniCartao, { y: 150, scale: 0.94, rotation: sentido * 2.5 }, { y: 0, scale: 1, rotation: 0, duration: 0.85, ease: "back.out(1.7)", overwrite: true });
+  gsap.fromTo(".vitrola-capa", { xPercent: sentido * 45, rotation: sentido * 16, opacity: 0 }, { xPercent: 0, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.4)", overwrite: true });
+  if (folha.open) {
+    gsap.fromTo(".folha-capa", { x: sentido * innerWidth * 0.8, rotation: sentido * 12 }, { x: 0, rotation: 0, duration: 0.65, ease: "back.out(1.2)", overwrite: true });
+    gsap.fromTo(".folha-nome > *", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: "power3.out", overwrite: true });
+  }
+}
+
+function mostrarMini() {
+  mini.hidden = false;
+  if (!calmo) gsap.from(miniCartao, { y: 160, duration: 0.9, ease: "back.out(1.6)" });
+}
+
+// Nos últimos segundos, a próxima música espia por cima da caixinha.
+function mostrarSeguir() {
+  if (seguirVisivel || mini.hidden) return;
+  seguirVisivel = true;
+  gsap.fromTo(miniSeguir, { yPercent: 100, autoAlpha: 1 }, { yPercent: 0, duration: calmo ? 0.01 : 0.7, ease: "back.out(1.8)", overwrite: true });
+}
+function esconderSeguir() {
+  if (!seguirVisivel) return;
+  seguirVisivel = false;
+  gsap.to(miniSeguir, { yPercent: 100, duration: calmo ? 0.01 : 0.3, ease: "power2.in", overwrite: true, onComplete: () => gsap.set(miniSeguir, { autoAlpha: 0 }) });
+}
+
+const duracao = () => (Number.isFinite(audio.duration) ? audio.duration : MUSICAS[faixa].segundos);
+function mostrarTempo(atual) {
+  const total = duracao();
+  const parte = limitar(0, 100, (atual / total) * 100);
+  progresso.value = parte;
+  progresso.style.setProperty("--parte", `${parte}%`);
+  progresso.setAttribute("aria-valuetext", `${relogio(atual)} de ${relogio(total)}`);
+  barraMini.style.transform = `scaleX(${parte / 100})`;
+  $("tempo-atual").textContent = relogio(atual);
+  $("tempo-total").textContent = relogio(Math.round(total));
+}
+
+/* O volume. No iPhone, o site não consegue mudar audio.volume;
+   lá o som passa por um controle de ganho (Web Audio). */
+const ehIPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const entrada = { valor: calmo ? 1 : 0 }; // sobe de 0 a 1 para a música entrar aos poucos
+let volume = VOLUME_INICIAL / 100;
+let mudo = false;
+let contexto = null;
+let ganho = null;
+
+function aplicarVolume() {
+  const nivel = mudo ? 0 : volume ** 1.6 * entrada.valor;
+  if (ganho) ganho.gain.value = nivel;
+  else audio.volume = nivel;
+}
+function mostrarVolume() {
+  const valor = mudo ? 0 : Math.round(volume * 100);
+  raiz.classList.toggle("sem-som", valor === 0);
+  todos("[data-volume]").forEach((barra) => {
+    barra.value = valor;
+    barra.style.setProperty("--parte", `${valor}%`);
+  });
+  todos("[data-acao='mudo']").forEach((b) => b.setAttribute("aria-label", valor === 0 ? "Ligar o som" : "Tirar o som"));
+}
+function mudarVolume(novo) {
+  volume = limitar(0, 1, novo);
+  mudo = false;
+  entrada.valor = 1;
+  gsap.killTweensOf(entrada);
+  aplicarVolume();
+  mostrarVolume();
+}
+async function prepararGanho() {
+  if (!ehIPhone || location.protocol === "file:") return;
+  try {
+    contexto ??= new AudioContext();
+    if (contexto.state !== "running") await contexto.resume();
+    if (contexto.state !== "running" || ganho) return;
+    // Só desvia o som quando o controle já está funcionando, para nunca ficar mudo.
+    ganho = contexto.createGain();
+    contexto.createMediaElementSource(audio).connect(ganho).connect(contexto.destination);
+    aplicarVolume();
+  } catch (erro) {
+    console.error("Controle de volume indisponível neste aparelho", erro);
+  }
+}
+if (ehIPhone) addEventListener("click", () => !audio.paused && prepararGanho());
+
 function tocar() {
-  audio.play().catch((erro) => {
+  prepararGanho();
+  audio.play().then(() => {
+    if (entrada.valor < 1) gsap.to(entrada, { valor: 1, duration: 3, ease: "power1.in", overwrite: true, onUpdate: aplicarVolume });
+  }).catch((erro) => {
     // Trocar de faixa no meio do carregamento interrompe a anterior: é esperado.
     if (erro.name === "AbortError") return;
     // Se o navegador recusar o gesto de arrastar, a música começa no próximo toque.
     if (erro.name === "NotAllowedError") {
       addEventListener("click", (e) => {
-        if (audio.paused && !e.target.closest(".som, .trilha, video")) tocar();
+        if (audio.paused && !e.target.closest(".mini, .folha, .trilha, video")) tocar();
       }, { once: true });
       return;
     }
-    $("agora-artista").textContent = "Não consegui carregar esta música. Tente a próxima.";
+    escrever("[data-artista]", "Não carregou. Tente a próxima.");
     console.error("Falha ao tocar", MUSICAS[faixa].arquivo, erro);
   });
 }
-
-function tocarFaixa(i) {
-  carregarFaixa(i);
-  tocar();
-}
 const alternarMusica = () => (audio.paused ? tocar() : audio.pause());
-
-const duracao = () => (Number.isFinite(audio.duration) ? audio.duration : MUSICAS[faixa].segundos);
-function mostrarTempo(atual) {
-  const total = duracao();
-  const parte = limitar((atual / total) * 100, 0, 100);
-  progresso.value = parte;
-  progresso.style.setProperty("--parte", `${parte}%`);
-  progresso.setAttribute("aria-valuetext", `${relogio(atual)} de ${relogio(total)}`);
-  $("tempo-atual").textContent = relogio(atual);
-  $("tempo-total").textContent = relogio(Math.round(total));
-}
 
 function refletirEstado() {
   const tocando = !audio.paused;
   raiz.classList.toggle("tocando", tocando);
-  $("tocar").setAttribute("aria-label", tocando ? "Pausar" : "Tocar");
-  som.setAttribute("aria-label", tocando ? "Pausar música" : "Tocar música");
+  todos("[data-acao='tocar']").forEach((b) => b.setAttribute("aria-label", tocando ? "Pausar" : "Tocar"));
 }
 
 audio.addEventListener("play", () => {
@@ -528,8 +888,21 @@ audio.addEventListener("play", () => {
 audio.addEventListener("pause", refletirEstado);
 audio.addEventListener("ended", () => tocarFaixa(faixa + 1));
 audio.addEventListener("loadedmetadata", () => mostrarTempo(audio.currentTime));
-audio.addEventListener("timeupdate", () => !arrastandoTempo && mostrarTempo(audio.currentTime));
-video.addEventListener("play", () => audio.pause());
+audio.addEventListener("timeupdate", () => {
+  if (!arrastandoTempo) mostrarTempo(audio.currentTime);
+  const resta = duracao() - audio.currentTime;
+  if (resta < 10 && resta > 0.3 && !audio.paused) mostrarSeguir();
+  else if (resta >= 10) esconderSeguir();
+});
+
+// Enquanto o vídeo toca, a caixinha sai da frente.
+video.addEventListener("play", () => {
+  audio.pause();
+  gsap.to(mini, { yPercent: 160, duration: calmo ? 0.01 : 0.5, ease: "power2.in" });
+});
+["pause", "ended"].forEach((evento) => video.addEventListener(evento, () => {
+  gsap.to(mini, { yPercent: 0, duration: calmo ? 0.01 : 0.7, ease: "back.out(1.6)", overwrite: true });
+}));
 
 progresso.addEventListener("input", () => {
   arrastandoTempo = true;
@@ -539,88 +912,258 @@ progresso.addEventListener("change", () => {
   audio.currentTime = (progresso.value / 100) * duracao();
   arrastandoTempo = false;
 });
-$("tocar").addEventListener("click", alternarMusica);
-som.addEventListener("click", alternarMusica);
-$("anterior").addEventListener("click", () => tocarFaixa(faixa - 1));
-$("proxima").addEventListener("click", () => tocarFaixa(faixa + 1));
+
+const ACOES = {
+  tocar: alternarMusica,
+  anterior: () => tocarFaixa(faixa - 1),
+  proxima: () => tocarFaixa(faixa + 1),
+  mudo() {
+    if (volume === 0) {
+      mudarVolume(VOLUME_INICIAL / 100);
+      return;
+    }
+    mudo = !mudo;
+    aplicarVolume();
+    mostrarVolume();
+  },
+};
+todos("[data-acao]").forEach((b) => b.addEventListener("click", () => ACOES[b.dataset.acao]()));
+todos("[data-volume]").forEach((barra) => barra.addEventListener("input", () => mudarVolume(barra.value / 100)));
 if ("mediaSession" in navigator) {
-  navigator.mediaSession.setActionHandler("previoustrack", () => tocarFaixa(faixa - 1));
-  navigator.mediaSession.setActionHandler("nexttrack", () => tocarFaixa(faixa + 1));
+  navigator.mediaSession.setActionHandler("previoustrack", ACOES.anterior);
+  navigator.mediaSession.setActionHandler("nexttrack", ACOES.proxima);
 }
 
-// O botão flutuante some quando o player ou o vídeo já estão na tela.
-const aVista = new Set();
-const vigiaSom = new IntersectionObserver((entradas) => {
-  for (const e of entradas) {
-    if (e.isIntersecting) aVista.add(e.target);
-    else aVista.delete(e.target);
+// O volume da caixinha abre num toque e se recolhe sozinho.
+const caixaVolume = $("mini-volume");
+let recolher = 0;
+function abrirVolume(aberto) {
+  clearTimeout(recolher);
+  caixaVolume.classList.toggle("aberto", aberto);
+  $("mini-som").setAttribute("aria-expanded", aberto);
+  if (aberto) recolher = setTimeout(abrirVolume, 5000, false);
+}
+$("mini-som").addEventListener("click", () => {
+  const abrir = !caixaVolume.classList.contains("aberto");
+  abrirVolume(abrir);
+  if (abrir && !calmo) gsap.from(caixaVolume, { y: 24, opacity: 0, duration: 0.4, ease: "back.out(2)" });
+});
+["input", "click", "focusin"].forEach((evento) => caixaVolume.addEventListener(evento, () => {
+  if (caixaVolume.classList.contains("aberto")) abrirVolume(true);
+}));
+
+/* ---------- Player em tela cheia ---------- */
+
+const folhaDentro = $("folha-dentro");
+$("mini-abrir").addEventListener("click", () => {
+  folha.showModal();
+  if (calmo) return;
+  gsap.fromTo(folhaDentro, { yPercent: 100, y: 0 }, { yPercent: 0, duration: 0.6, ease: "power3.out", overwrite: true });
+  gsap.fromTo(".folha-capa", { scale: 0.5, x: 0, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.8, ease: "back.out(1.5)", overwrite: true });
+});
+function fecharFolha() {
+  if (calmo) {
+    folha.close();
+    return;
   }
-  som.hidden = aVista.size > 0;
-}, { threshold: 0.3 });
+  gsap.to(folhaDentro, { yPercent: 100, duration: 0.4, ease: "power2.in", overwrite: true, onComplete: () => {
+    folha.close();
+    gsap.set(folhaDentro, { y: 0, yPercent: 0 });
+  } });
+}
+$("folha-fechar").addEventListener("click", fecharFolha);
+folha.addEventListener("cancel", (e) => {
+  e.preventDefault();
+  fecharFolha();
+});
 
-/* ---------- Créditos ---------- */
-
-function iniciarCreditos() {
-  const tela = $("creditos-tela");
-  const rolo = $("creditos-rolo");
-  const botao = $("creditos-botao");
-  const VELOCIDADE = 38; // pixels por segundo
-  let posicao = 0;
-  let pausado = false;
-  let visivel = false;
-  let anterior = 0;
-  let quadro = 0;
-
-  tela.classList.add("rolando");
-  botao.hidden = false;
-
-  const inicio = () => tela.clientHeight * 0.5;
-  const fim = () => {
-    const ultimo = rolo.lastElementChild;
-    return tela.clientHeight / 2 - (ultimo.offsetTop + ultimo.offsetHeight / 2);
-  };
-  const acabou = () => inicio() - posicao <= fim();
-  const pintar = () => {
-    rolo.style.transform = `translate3d(0, ${Math.max(fim(), inicio() - posicao)}px, 0)`;
-  };
-
-  function passo(agora) {
-    posicao += Math.min((agora - anterior) / 1000, 0.25) * VELOCIDADE;
-    anterior = agora;
-    pintar();
-    if (acabou()) {
-      quadro = 0;
-      botao.textContent = "Rolar de novo";
-    } else {
-      quadro = requestAnimationFrame(passo);
-    }
+// Arrastar a capa para baixo fecha; para os lados, troca de música.
+let gesto = null;
+$("folha-topo").addEventListener("pointerdown", (e) => {
+  if (!e.target.closest("button")) gesto = { x: e.clientX, y: e.clientY };
+});
+folha.addEventListener("pointermove", (e) => {
+  if (gesto && !calmo) gsap.set(folhaDentro, { y: Math.max(0, e.clientY - gesto.y) });
+});
+["pointerup", "pointercancel"].forEach((evento) => folha.addEventListener(evento, (e) => {
+  if (!gesto) return;
+  const dx = e.clientX - gesto.x;
+  const dy = e.clientY - gesto.y;
+  gesto = null;
+  if (dy > 110 && dy > Math.abs(dx)) {
+    fecharFolha();
+    return;
   }
-  function atualizar() {
-    const deveRolar = visivel && !pausado && !acabou();
-    if (deveRolar && !quadro) {
-      anterior = performance.now();
-      quadro = requestAnimationFrame(passo);
-    } else if (!deveRolar && quadro) {
-      cancelAnimationFrame(quadro);
-      quadro = 0;
-    }
-  }
+  gsap.to(folhaDentro, { y: 0, duration: 0.35, ease: "power3.out" });
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)) tocarFaixa(faixa + (dx < 0 ? 1 : -1));
+}));
 
-  botao.addEventListener("click", () => {
-    if (acabou()) {
-      posicao = 0;
-      pausado = false;
-    } else {
-      pausado = !pausado;
-    }
-    botao.textContent = pausado ? "Continuar créditos" : "Pausar créditos";
-    atualizar();
+/* ---------- Velas ---------- */
+
+const bolo = $("bolo");
+const CORES_VELA = ["--arrakis", "--flor-1", "--rosa-fundo", "--folha"].map(cor);
+const velas = Array.from({ length: 17 }, (_, i) => {
+  const vela = document.createElement("div");
+  vela.className = "vela";
+  vela.style.setProperty("--h", 52 + ((i * 37) % 30));
+  vela.style.setProperty("--cor", CORES_VELA[i % CORES_VELA.length]);
+  vela.style.setProperty("--ritmo", `${0.45 + ((i * 7) % 5) * 0.08}s`);
+  vela.innerHTML = `<span class="chama"></span><span class="fumaca"></span>`;
+  $("velas").append(vela);
+  return vela;
+});
+const acesas = () => velas.filter((v) => !v.classList.contains("apagada"));
+
+function apagarVela(vela) {
+  if (vela.classList.contains("apagada")) return;
+  vela.classList.add("apagada");
+  if (!calmo) {
+    gsap.fromTo(vela.querySelector(".fumaca"), { y: 0, x: 0, scale: 0.6, opacity: 0.75 },
+      { y: -80, x: entre(-18, 18), scale: 2.6, opacity: 0, duration: 1.3, ease: "power1.out" });
+  }
+  const restam = acesas().length;
+  bolo.style.setProperty("--luz", restam / velas.length);
+  if (restam === 0) pedidoFeito();
+}
+
+function pedidoFeito() {
+  $("pedido-texto").textContent = "Pronto, pedido guardado. Feliz aniversário, Mih.";
+  $("soprar").textContent = "Acender de novo";
+  gsap.delayedCall(calmo ? 0 : 0.7, () => {
+    raiz.classList.add("festa");
+    if (calmo) return;
+    const caixa = bolo.getBoundingClientRect();
+    chuva.explosao(caixa.left + caixa.width / 2, caixa.top + 100, 120, 1250);
+    chuva.queda(80, 4);
+    gsap.fromTo(bolo, { scaleY: 0.82, scaleX: 1.1 }, { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%", duration: 1.1, ease: "elastic.out(1, 0.35)" });
   });
-  new IntersectionObserver(([e]) => {
-    visivel = e.isIntersecting;
-    atualizar();
-  }, { threshold: 0.35 }).observe(tela);
-  pintar();
+}
+
+function acenderVelas() {
+  raiz.classList.remove("festa");
+  velas.forEach((v) => v.classList.remove("apagada"));
+  bolo.style.setProperty("--luz", 1);
+  $("pedido-texto").textContent = "São 17 velas. Passe o dedo nelas para apagar.";
+  $("soprar").textContent = "Soprar todas";
+  if (!calmo) gsap.from(".chama", { scale: 0, duration: 0.5, stagger: 0.04, ease: "back.out(3)", clearProps: "transform" });
+}
+
+function passarDedo(e) {
+  for (const vela of acesas()) {
+    const chama = vela.firstElementChild.getBoundingClientRect();
+    const perto = Math.abs(e.clientX - (chama.left + chama.width / 2)) < 15 && e.clientY > chama.top - 30 && e.clientY < chama.bottom + 45;
+    if (perto) apagarVela(vela);
+  }
+}
+bolo.addEventListener("pointerdown", passarDedo);
+bolo.addEventListener("pointermove", passarDedo);
+$("soprar").addEventListener("click", () => {
+  const lista = acesas();
+  if (!lista.length) acenderVelas();
+  else lista.forEach((vela, i) => gsap.delayedCall(calmo ? 0 : i * 0.06, apagarVela, [vela]));
+});
+
+/* ---------- As cenas: um movimento para cada uma ---------- */
+
+let titulo = null;
+
+function montarCenas() {
+  // Cartaz: as letras esperam a abertura; ao rolar, a hortênsia se desmancha.
+  titulo = {
+    nome: SplitText.create(".titulo-nome", { type: "chars" }),
+    idade: SplitText.create(".titulo-idade", { type: "chars" }),
+  };
+  const cartaz = document.querySelector(".cartaz");
+  ScrollTrigger.create({ trigger: cartaz, start: "top top", end: "bottom 15%", scrub: true, onUpdate: (s) => { buqueCartaz.espalhar = s.progress; } });
+  gsap.timeline({ scrollTrigger: { trigger: cartaz, start: "top top", end: "bottom top", scrub: 0.4 } })
+    .to(".titulo-nome", { xPercent: -22, ease: "none" }, 0)
+    .to(".titulo-idade", { xPercent: 45, rotation: 14, ease: "none" }, 0);
+  const apontar = (e) => {
+    const caixa = cartaz.getBoundingClientRect();
+    buqueCartaz.dedo = { x: e.clientX - caixa.left, y: e.clientY - caixa.top };
+  };
+  cartaz.addEventListener("pointermove", apontar);
+  cartaz.addEventListener("pointerdown", (e) => {
+    apontar(e);
+    chuva.explosao(e.clientX, e.clientY, 7, 420);
+  });
+  ["pointerleave", "pointerup", "pointercancel"].forEach((evento) => cartaz.addEventListener(evento, (e) => {
+    if (evento !== "pointerup" || e.pointerType !== "mouse") buqueCartaz.dedo = null;
+  }));
+
+  // Fitas: correm sozinhas e aceleram com a rolagem.
+  const fitas = todos(".fita-rolo").map((rolo, i) => ({ rolo, sentido: i ? -1 : 1, volta: rolo.scrollWidth / 4, x: 0 }));
+  addEventListener("resize", () => fitas.forEach((f) => { f.volta = f.rolo.scrollWidth / 4; }));
+  document.fonts.ready.then(() => fitas.forEach((f) => { f.volta = f.rolo.scrollWidth / 4; }));
+  const roda = (_, dt) => {
+    for (const f of fitas) {
+      f.x += f.sentido * (70 + Math.min(Math.abs(velocidade) * 0.45, 1400)) * (Math.min(dt, 50) / 1000);
+      f.rolo.style.transform = `translate3d(${gsap.utils.wrap(-f.volta, 0, f.x)}px, 0, 0)`;
+    }
+  };
+  enquantoVisivel(document.querySelector(".fita-a"), roda);
+
+  // Review: estrelas pulam, palavras acendem com a leitura.
+  gsap.from("#t-review", { xPercent: -60, rotation: -8, opacity: 0, scrollTrigger: { trigger: "#t-review", start: "top 95%", end: "top 55%", scrub: 0.5 } });
+  gsap.from(".review-topo .estrelas i", { scale: 0, rotation: -180, duration: 0.7, stagger: 0.12, ease: "back.out(3)", scrollTrigger: { trigger: ".review-topo", start: "top 75%" } });
+  gsap.from(".review-capa", { rotation: 40, scale: 0.4, duration: 1, ease: "elastic.out(1, 0.5)", scrollTrigger: { trigger: ".review-topo", start: "top 80%" } });
+  for (const p of todos("#carta p")) {
+    const palavras = SplitText.create(p, { type: "words", aria: "none" }).words;
+    gsap.fromTo(palavras, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: p, start: "top 78%", end: "bottom 52%", scrub: 0.3 } });
+  }
+  const grito = document.querySelector(".grito");
+  if (grito) {
+    gsap.timeline({ scrollTrigger: { trigger: grito, start: "top 58%", toggleActions: "play none none reverse" } })
+      .fromTo(grito, { "--risco": 0 }, { "--risco": 1, duration: 0.4, ease: "power2.out" })
+      .fromTo(grito, { rotation: 0, scale: 1 }, { keyframes: { rotation: [0, -5, 5, -4, 4, -2, 0], scale: [1, 1.16, 1.16, 1.14, 1.1, 1.05, 1] }, duration: 0.7 }, 0.2);
+  }
+  gsap.from("#assinatura", { clipPath: "inset(-20% 100% -20% 0%)", duration: 0.9, ease: "power1.inOut", scrollTrigger: { trigger: "#assinatura", start: "top 80%" }, clearProps: "clipPath" });
+
+  // Fotos: o título cai pendurado e as polaroids são pêndulos.
+  const letrasFotos = SplitText.create("#t-fotos", { type: "words, chars" });
+  gsap.from(letrasFotos.chars, { rotation: () => entre(-90, 90), y: -90, opacity: 0, transformOrigin: "50% 0%", duration: 1.3, stagger: 0.045, ease: "elastic.out(1, 0.45)", scrollTrigger: { trigger: "#t-fotos", start: "top 82%" } });
+  ligarPendulos();
+  gsap.from(todos(".varal li"), { y: -260, opacity: 0, duration: 1, stagger: 0.12, ease: "bounce.out", scrollTrigger: { trigger: varal, start: "top 78%" } });
+  ScrollTrigger.create({ trigger: varal, start: "top 78%", once: true, onEnter: () => polaroids.forEach((p, i) => { p.giro = i % 2 ? 150 : -150; }) });
+
+  // Trilha: o título pula como equalizador enquanto a música toca.
+  const letrasTrilha = SplitText.create("#t-trilha", { type: "words, chars" }).chars;
+  const tituloTrilha = $("t-trilha");
+  gsap.set(letrasTrilha, { transformOrigin: "50% 85%" });
+  enquantoVisivel(tituloTrilha, (tempo) => {
+    const forca = audio.paused ? 0 : 1;
+    letrasTrilha.forEach((letra, i) => {
+      const onda = Math.abs(Math.sin(tempo * 3.6 + i * 0.75)) * Math.abs(Math.sin(tempo * 1.7 + i * 1.9));
+      letra.style.transform = `scaleY(${(1 + onda * 0.38 * forca).toFixed(3)})`;
+    });
+  });
+  gsap.from("#faixas li", { x: (i) => (i % 2 ? 130 : -130), opacity: 0, duration: 0.7, stagger: 0.05, ease: "back.out(1.5)", scrollTrigger: { trigger: "#faixas", start: "top 85%" } });
+
+  // Vídeo: a tela cresce até o lugar e o facho do projetor varre a sala.
+  gsap.from(".tela video", { scale: 0.45, rotation: -14, y: 80, ease: "none", scrollTrigger: { trigger: "#tela", start: "top 98%", end: "top 25%", scrub: 0.5 } });
+  gsap.fromTo(".facho", { rotation: -5 }, { rotation: 5, duration: 2.8, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+  // Velas: o bolo salta e as chamas acendem uma a uma.
+  gsap.timeline({ scrollTrigger: { trigger: bolo, start: "top 85%" } })
+    .from(".bolo-prato, .bolo-baixo, .bolo-cima", { y: 220, opacity: 0, duration: 0.8, stagger: 0.12, ease: "back.out(1.6)" })
+    .from(".vela", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.45, stagger: 0.03, ease: "back.out(2.5)" }, 0.5)
+    .from(".chama", { scale: 0, duration: 0.4, stagger: 0.05, ease: "back.out(3)", clearProps: "transform" }, 0.9);
+
+  // A barra do navegador acompanha a cor da cena.
+  const tema = document.querySelector("meta[name='theme-color']");
+  todos(".cena").forEach((cena) => ScrollTrigger.create({
+    trigger: cena, start: "top 10%", end: "bottom 10%",
+    onToggle: (s) => { if (s.isActive) tema.content = getComputedStyle(cena).backgroundColor; },
+  }));
+}
+
+function entrarNoCartaz() {
+  buqueCartaz.florescer(0.25);
+  gsap.from(titulo.nome.chars, { yPercent: 130, rotation: () => entre(-50, 50), scale: 0.4, opacity: 0, duration: 1.1, stagger: 0.06, delay: 0.35, ease: "elastic.out(1, 0.55)" });
+  gsap.from(titulo.idade.chars, { scale: 0, rotation: (i) => (i ? 60 : -60), duration: 1.4, stagger: 0.14, delay: 0.75, ease: "elastic.out(1, 0.42)" });
+  gsap.from(".tagline", { y: 40, opacity: 0, duration: 0.7, delay: 1.3, ease: "power3.out" });
+  gsap.from(".selo .estrelas i", { scale: 0, rotation: -180, duration: 0.6, stagger: 0.1, delay: 1.6, ease: "back.out(3)" });
+  gsap.from(".selo-mao", { clipPath: "inset(-20% 100% -20% 0%)", duration: 0.8, delay: 2.1, ease: "power1.inOut", clearProps: "clipPath" });
 }
 
 /* ---------- Lumos / Nox ---------- */
@@ -631,7 +1174,7 @@ function lumos() {
   raiz.classList.add("lumos");
   $("feitico").textContent = "Lumos! O site acendeu.";
   chuva.dourar(true);
-  chuva.queda(70, 3.5, "ouro");
+  chuva.queda(90, 3.5, "ouro");
   apagar = setTimeout(nox, 9000);
 }
 function nox() {
@@ -654,6 +1197,11 @@ let toques = [];
 $("varinha").addEventListener("click", () => {
   const agora = performance.now();
   toques = [...toques.filter((t) => agora - t < 1500), agora];
+  if (!calmo) {
+    gsap.fromTo("#varinha svg", { rotation: -28, scale: 1.2 }, { rotation: 0, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.35)", overwrite: true });
+    const caixa = $("varinha").getBoundingClientRect();
+    chuva.explosao(caixa.left + caixa.width * 0.7, caixa.top + 20, 5, 380);
+  }
   if (toques.length < 3) return;
   toques = [];
   if (raiz.classList.contains("lumos")) nox();
@@ -667,3 +1215,5 @@ $("sessao").inert = true;
 $("rodape").inert = true;
 audio.preload = "auto"; // só a música 1 carrega antes; as outras, quando ela escolher
 carregarFaixa(0);
+aplicarVolume();
+mostrarVolume();
